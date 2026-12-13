@@ -1,0 +1,151 @@
+.sql-diagnostics {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  color: var(--obj-ink);
+  font-size: var(--explorer-label);
+  line-height: 1.4;
+}
+.sql-diagnostics p.cm-text {
+  color: var(--obj-muted);
+  font: inherit;
+  font-size: var(--explorer-label);
+}
+.sql-plan-tools, .sql-plan-tools [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.sql-plan-tools {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  gap: 4px 12px;
+  background: var(--fb-panel);
+  border: 1px solid var(--obj-rule);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+.sql-plan-tools .cm-text { padding-inline: 6px; }
+.sql-plan-tools .cm-button {
+  min-height: 28px;
+  padding: 4px 9px;
+  gap: 6px;
+  color: var(--obj-muted);
+  border-radius: var(--radius-xs);
+  font: inherit;
+}
+.sql-plan-tools .cm-button[aria-pressed="true"] {
+  background: var(--obj-hover);
+  color: var(--obj-ink);
+  font-weight: 500;
+}
+.sql-plan-raw {
+  padding: 9px 12px;
+  margin: 0;
+  border: 1px solid var(--obj-rule);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: var(--explorer-label)/1.45 var(--font-mono);
+  tab-size: 4;
+}
+.sql-plan-operation {
+  display: grid;
+  grid-template-columns: 15px 15px minmax(0, auto) minmax(6rem, 1fr);
+  align-items: center;
+  gap: 2px 6px;
+  width: 100%;
+  min-height: 29px;
+  padding-block: 4px;
+  padding-inline-end: 6px;
+  scroll-margin-block: 48px 4px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  text-align: start;
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.sql-plan-operation[aria-expanded] { cursor: pointer; }
+.sql-plan-operation:nth-child(even) { background: color-mix(in srgb, var(--obj-accent) 4%, transparent); }
+.sql-plan-operation:is(:focus-visible, :hover) { background: var(--obj-hover); }
+.sql-plan-operation svg { color: var(--obj-accent); }
+.sql-plan-operation[aria-expanded="true"] .sql-plan-arrow { transform: rotate(90deg); }
+.sql-plan-operation:not([aria-expanded]) .sql-plan-arrow { visibility: hidden; }
+.sql-plan-operation-label { font-weight: 500; }
+.sql-plan-detail { padding-inline-start: 6px; color: var(--obj-muted); font: var(--explorer-small)/1.4 var(--font-mono); }
+
+.sql-performance-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  background: var(--obj-fill);
+  border: 1px solid var(--obj-rule);
+  border-radius: var(--radius-sm);
+}
+.sql-performance-summary > * {
+  display: flex;
+  gap: 2px 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+}
+.sql-performance-summary > * + * { border-inline-start: 1px solid var(--obj-rule); }
+.sql-performance-summary dt { color: var(--obj-muted); }
+.sql-performance-summary dd {
+  margin: 0;
+  font-size: var(--explorer-heading);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.sql-readings {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: start;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.sql-readings :is(th, td) { padding: 5px 9px; border-bottom: 1px solid var(--obj-rule); }
+.sql-readings th { text-align: start; font-weight: 500; }
+.sql-readings thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--fb-panel);
+  color: var(--obj-muted);
+}
+.sql-readings thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+.sql-readings thead th:not(:first-child) { text-align: end; }
+.sql-readings thead th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+.sql-reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(3ch, auto); align-items: center; gap: 8px; text-align: end; }
+.sql-reading-track { background: color-mix(in srgb, var(--obj-muted) 16%, transparent); }
+.sql-reading-track, .sql-reading-track span { display: block; height: 6px; border-radius: 3px; }
+.sql-reading-track span { background: var(--obj-muted); }
+.sql-readings td:last-child .sql-reading-track span { background: var(--obj-accent); }
+@container (max-width: 560px) {
+  .sql-plan-operation {
+    grid-template-columns: 15px 15px minmax(0, 1fr);
+    min-height: 40px;
+    scroll-margin-block-start: 88px;
+  }
+  .sql-plan-detail { grid-column: 3; padding: 0; }
+  .sql-plan-tools .cm-button { min-height: 36px; }
+  .sql-performance-summary { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.15fr) minmax(0, .8fr); }
+  .sql-performance-summary > * { flex-direction: column; padding: 6px; }
+  .sql-performance-summary dd { font-size: var(--explorer-text); }
+  .sql-readings :is(th, td) { padding: 6px 4px; }
+  .sql-readings thead th { font-size: var(--explorer-small); }
+  .sql-reading { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (forced-colors: active) {
+  .sql-plan-tools .cm-button[aria-pressed="true"] { outline: 1px solid Highlight; outline-offset: -1px; }
+  .sql-reading-track span { background: Highlight; forced-color-adjust: none; }
+}

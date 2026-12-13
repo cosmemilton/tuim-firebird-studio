@@ -1,0 +1,150 @@
+.connection-explorer .catalog-sql-panel {
+  --sql-inset: clamp(12px, 1vw, 16px);
+  --sql-view-height: clamp(235px, 35vh, 390px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--explorer-edge);
+  border-radius: 18px;
+  background: var(--explorer-glass);
+  color: var(--explorer-ink);
+  box-shadow: var(--explorer-shadow);
+}
+
+.sql-view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px var(--sql-inset) 0;
+  border-bottom: 1px solid var(--explorer-rule);
+}
+.sql-view-tab.cm-button {
+  min-height: 36px;
+  padding-inline: 12px;
+  font-size: var(--explorer-text);
+  font-weight: 400;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: var(--explorer-muted);
+  box-shadow: none;
+}
+.sql-view-tab.cm-button:hover {
+  background: color-mix(in srgb, var(--explorer-accent) 8%, transparent);
+  color: var(--explorer-ink);
+}
+.sql-view-tab.cm-button[aria-selected="true"] {
+  border-bottom-color: var(--explorer-accent);
+  color: var(--explorer-ink);
+  font-weight: 500;
+}
+.sql-view-tab.cm-button:focus-visible {
+  outline: 2px solid var(--explorer-accent);
+  outline-offset: -5px;
+}
+
+.sql-query-view, .sql-result-view, .sql-diagnostic-view {
+  display: grid;
+  grid-area: 2 / 1;
+  min-width: 0;
+  min-height: var(--sql-view-height);
+  align-content: start;
+  gap: 10px;
+  padding: var(--sql-inset);
+}
+/* The query form sizes the shared row even while its controls are hidden. */
+@layer cm.reset {
+  .catalog-sql-panel > .sql-query-view[hidden] { display: grid !important; }
+}
+.sql-query-view[hidden] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.sql-result-view {
+  contain: size;
+  align-content: stretch;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.sql-diagnostic-view {
+  contain: size;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--explorer-muted) transparent;
+}
+.sql-diagnostic-view:focus-visible { outline: 2px solid var(--explorer-accent); outline-offset: -3px; }
+.catalog-sql-panel .catalog-sql-source {
+  min-height: 0;
+  padding: 1.25rem 12px 0;
+  border: 1px solid var(--explorer-rule);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--fb-panel) 88%, var(--explorer-glass));
+  resize: none;
+  font: inherit;
+}
+.catalog-sql-source .cm-textarea__control {
+  min-height: clamp(152px, 24vh, 280px);
+  padding: 6px 8px;
+  color: var(--explorer-ink);
+  font: var(--explorer-text)/1.5 ui-monospace, Consolas, monospace;
+  tab-size: 4;
+}
+.sql-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.sql-editor-help, .sql-results-status, .sql-result-count {
+  color: var(--explorer-muted);
+  font-size: var(--explorer-label);
+  line-height: 1.4;
+}
+.sql-editor-help { flex: 1 1 34ch; }
+.sql-editor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-inline-start: auto; }
+.sql-editor-actions > .cm-button { min-height: 36px; font-size: var(--explorer-label); }
+.sql-run-button.cm-button { flex: none; min-height: 36px; font-weight: 500; }
+.sql-result-grid, .sql-result-grid > .object-result {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.sql-result-grid .object-grid-scroll {
+  min-height: 0;
+  max-height: none;
+}
+.sql-result-grid .object-grid {
+  font-size: var(--explorer-text);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.sql-result-grid .object-grid :is(th, td) + :is(th, td) {
+  border-inline-start: 1px solid var(--obj-rule);
+}
+.sql-result-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.sql-result-toolbar .cm-button { min-height: 32px; font-size: var(--explorer-label); }
+.sql-result-count { flex: 1 1 16ch; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 620px) {
+  .connection-explorer .catalog-sql-panel { border-radius: 12px; }
+  .sql-view-tabs { gap: 2px; padding-inline: 4px; }
+  .sql-view-tab.cm-button { min-height: 42px; padding-inline: 5px; flex: auto; font-size: var(--explorer-label); }
+  .sql-result-toolbar .cm-button { min-height: 40px; }
+  .sql-editor-toolbar { align-items: start; }
+  .sql-editor-actions { flex: 1 1 100%; }
+  .sql-editor-actions > .cm-button { flex: 1 1 144px; min-height: 44px; padding-inline: 6px; }
+}
+@media (forced-colors: active) {
+  .sql-view-tab.cm-button[aria-selected="true"] { border-bottom-color: Highlight; }
+  .sql-view-tab.cm-button:focus-visible { outline-color: Highlight; }
+}

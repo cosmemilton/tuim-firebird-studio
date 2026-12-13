@@ -1,0 +1,137 @@
+.proc-fields {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  height: var(--proc-height, 20rem);
+  gap: 8px;
+}
+.proc-fields-header, .proc-field-line, .proc-field-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.proc-fields-header, .proc-field-footer { flex-wrap: wrap; }
+.proc-fields-header .cm-text { font-weight: 600; }
+.proc-fields .proc-fields-empty {
+  display: grid;
+  place-items: center;
+  color: var(--fb-muted);
+  background: var(--proc-surface);
+  border-radius: var(--radius-sm);
+}
+.proc-fields-list {
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fb-muted) transparent;
+  scroll-padding: 6px;
+  overscroll-behavior: contain;
+}
+.proc-field {
+  min-width: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--fb-line);
+}
+.proc-field[data-open=true] {
+  background: var(--proc-surface);
+  border-radius: var(--radius-sm);
+  border-color: transparent;
+  box-shadow: inset 3px 0 var(--fb-accent);
+}
+.proc-field-line { gap: 2px; }
+.proc-field-summary {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--fb-ink);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.proc-field-summary:disabled { cursor: default; }
+.proc-field-summary:enabled:hover { background: var(--fb-soft); }
+.proc-field-summary:focus-visible { outline: 2px solid var(--color-ring); outline-offset: -2px; }
+.proc-field-summary[aria-expanded=true] svg { transform: rotate(180deg); }
+.proc-field-summary svg { color: var(--fb-accent); }
+.proc-field-summary .cm-text {
+  min-width: 0;
+  color: inherit;
+  font: .8125rem/1.4 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.proc-field-summary .proc-field-index {
+  color: var(--fb-muted);
+  font-family: var(--font-family);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.proc-field-data {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 2px 10px;
+  min-width: 0;
+}
+.proc-field-summary .proc-field-name { font-weight: 600; }
+.proc-field-summary .proc-field-type { color: var(--fb-muted); }
+.proc-field-summary .proc-field-default { color: var(--fb-accent); }
+.proc-field-summary :is(.proc-field-default, .proc-field-type) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.proc-field-type:last-child { grid-column: 2 / -1; }
+.proc-field-summary .proc-field-protected {
+  grid-column-end: -1;
+  font: 500 .75rem/1.4 var(--font-family);
+  color: var(--fb-muted);
+}
+.proc-field-summary:is(:disabled, [aria-expanded=true]) :is(.proc-field-default, .proc-field-type) {
+  white-space: pre-wrap;
+}
+.proc-field-details {
+  display: grid;
+  gap: 10px;
+  padding: 4px 12px 12px;
+}
+.proc-field-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: center;
+  gap: 7px 10px;
+}
+.proc-field-inputs > * { min-width: 0; }
+.proc-field-inputs datalist { display: none; }
+.proc-field-inputs .cm-checkbox { justify-self: start; }
+.proc-field-inputs .cm-select__trigger { min-width: 0; }
+.fb-procedure .proc-content .proc-field-footer .cm-text {
+  color: var(--fb-muted);
+  font-size: .8125rem;
+  flex: 1 1 12rem;
+}
+.proc-field-footer .cm-button { margin-inline-start: auto; }
+@media (max-width: 620px) {
+  .proc-field-summary { min-height: 42px; gap: 5px; grid-template-columns: 1.6rem minmax(0, 1fr) auto; }
+  .proc-field-summary .proc-field-data { grid-template-columns: minmax(0, 1fr); }
+  .proc-field-data .cm-text { grid-column: 1; }
+  .proc-fields .proc-field-remove.cm-button { width: 38px; height: 38px; }
+  .proc-fields-header .cm-button, .proc-field-footer .cm-button { min-height: 36px; }
+  .proc-field-details { padding: 4px 8px 10px 10px; }
+  .proc-field-inputs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+  .proc-field-inputs > :is(.cm-select, .cm-input:first-child) { grid-column: 1 / -1; }
+}
+@media (forced-colors: active) {
+  .proc-fields-list { scrollbar-color: auto; }
+  .proc-field[data-open=true] { outline: 1px solid Highlight; outline-offset: -1px; }
+}

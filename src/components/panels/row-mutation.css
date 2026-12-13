@@ -1,0 +1,70 @@
+.fb-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 5px;
+}
+.fb-data-navigation .fb-row-actions {
+  justify-content: start;
+  margin-inline-end: auto;
+}
+.fb-row-actions .cm-button { min-height: 34px; gap: 6px; padding-inline: 10px; font-size: .8125rem; font-weight: 500; }
+.fb-row-dialog {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0,1fr);
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--fb-ink);
+  overflow-wrap: anywhere;
+}
+.fb-row-dialog .cm-text { font-size: inherit; color: inherit; }
+.fb-row-dialog p.cm-text { color: var(--fb-muted); }
+.fb-row-dialog h3.cm-text { font-weight: 600; font-size: 1rem; }
+.fb-row-context, .fb-row-diff {
+  display: grid;
+  margin: 0;
+  padding: 12px;
+  background: var(--fb-soft);
+  border: 1px solid var(--fb-line);
+  border-radius: var(--radius-md);
+  gap: 10px;
+}
+.fb-row-context { grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); }
+.fb-row-dialog dt, .fb-row-label .cm-text + .cm-text { font-size: .8125rem; color: var(--fb-muted); }
+.fb-row-dialog dd { margin: 0; white-space: pre-wrap; font-weight: 500; }
+.fb-row-diff {
+  grid-template-columns: minmax(0,1fr);
+  max-height: 32dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+  background: var(--fb-canvas);
+}
+.fb-row-diff > * { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px; }
+.fb-row-diff dd { font: .8125rem/1.5 var(--font-mono); }
+.fb-row-diff dd strong { color: var(--fb-accent); font-weight: 600; }
+.fb-row-fields { display: grid; grid-template-columns: minmax(0,1fr); }
+.fb-row-field {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  padding-block: 8px;
+  border-top: 1px solid var(--fb-line);
+}
+.fb-row-field > * { min-width: 0; }
+.fb-row-label { display: grid; align-content: start; gap: 2px; }
+.fb-row-field .cm-textarea__control {
+  font-size: .875rem;
+  min-height: 32px;
+  line-height: 1.4;
+  resize: vertical;
+  white-space: pre-wrap;
+}
+body:has(.fb-row-dialog) .cm-toast__viewport--bottom-right { bottom: calc(5dvh + 5rem); }
+@media (max-width:620px) {
+  .fb-row-field { grid-template-columns: minmax(0,1fr); gap: 5px; }
+  .fb-row-diff > * { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .fb-row-actions .cm-button { min-height: 36px; padding-inline: 8px; }
+}

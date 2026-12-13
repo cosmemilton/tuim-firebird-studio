@@ -1,0 +1,29 @@
+.fb-type-fields {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 7px;
+  min-width: 0;
+  align-content: start;
+  color: var(--obj-ink,var(--fb-ink));
+}
+.fb-type-pair {
+  display: grid;
+  gap: 6px 10px;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 7rem),1fr));
+  align-items: start;
+  min-width: 0;
+}
+:is(.fb-type-fields, .fb-column-pane) .cm-floating-field {
+  min-width: 0;
+  width: 100%;
+}
+:is(.fb-type-fields, .fb-column-pane) :is(.cm-input__control, .cm-select__trigger) {
+  font: inherit;
+  font-size: var(--explorer-text);
+}
+.fb-type-hint.cm-text {
+  color: var(--obj-muted,var(--fb-muted));
+  font-size: var(--explorer-label);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,40 @@
+:root[data-console] .connection-sidebar .explorer-register.cm-button {
+  --register-size: 36px;
+  width: var(--register-size);
+  height: var(--register-size);
+  min-width: var(--register-size);
+  min-height: var(--register-size);
+  border-radius: 10px;
+  padding: 0;
+}
+.connection-sidebar .explorer-register.cm-button {
+  --cm-icon-size: 19px;
+  color: #f6fffa;
+  border: 1px solid #b0f9dd;
+  border-block-color: #c9f7e9 #80dac0;
+  background:
+    radial-gradient(ellipse at 100% 0%, #c5f1db26, transparent 44%),
+    linear-gradient(180deg, #09a777, #038763 22%, #016e52 58%, #017155 77%, #029168);
+  box-shadow: inset 0 1px 1px #96edc447, 0 2px 5px #48c3973d;
+}
+.connection-sidebar .explorer-register .cm-button__icon {
+  color: #d8fff1;
+}
+.connection-sidebar .explorer-register.cm-button:hover {
+  filter: brightness(1.08);
+}
+:root[data-theme="cm-dark"] .connection-sidebar .explorer-register.cm-button {
+  color: #75f8df;
+  border-color: #06c9a7;
+  background:
+    radial-gradient(ellipse at 50% 0%, #10755926, transparent 70%),
+    linear-gradient(180deg, #034535, #012f24 48%, #00372b);
+  box-shadow: inset 0 0 3px #0eb38432, 0 1px 1px #020b09;
+}
+:root[data-theme="cm-dark"] .connection-sidebar .explorer-register .cm-button__icon {
+  color: #06edcf;
+}
+@media (pointer: coarse) {
+  :root[data-console] .connection-sidebar .explorer-register.cm-button { --register-size: 44px; }
+}
+

@@ -1,0 +1,102 @@
+.schema-impact {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  color: var(--explorer-ink);
+  font-size: var(--explorer-label);
+  font-variant-numeric: tabular-nums;
+}
+.schema-impact-heading, .schema-impact-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  color: var(--explorer-muted);
+}
+.schema-impact-heading { justify-content: space-between; gap: 4px 10px; }
+.schema-impact-heading h3.cm-text {
+  font-size: var(--explorer-text);
+  color: var(--explorer-ink);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.schema-impact p.cm-text { color: var(--explorer-muted); font: inherit; }
+.schema-impact .cm-input { width: 100%; min-width: 0; }
+.schema-impact .cm-input__control { font-size: var(--explorer-label); }
+.schema-impact-scroll {
+  overflow: auto;
+  max-height: clamp(8.5rem, 30svh, 17rem);
+  overscroll-behavior-y: contain;
+  scroll-padding-block-start: 2.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--detail-scroll-thumb, var(--explorer-muted)) var(--detail-scroll-track, transparent);
+  border: 1px solid var(--explorer-rule);
+  border-radius: var(--radius-sm);
+}
+.schema-impact-scroll table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  table-layout: fixed;
+  font: inherit;
+  color: inherit;
+}
+.schema-impact-scroll :is(th, td) {
+  padding: 0 7px;
+  text-align: start;
+  border-bottom: 1px solid var(--explorer-rule);
+  line-height: 1.4;
+  vertical-align: middle;
+}
+.schema-impact-scroll th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding-block: 5px;
+  background: var(--fb-panel);
+  color: var(--explorer-muted);
+  font-weight: 500;
+}
+.schema-impact-scroll th:first-child { width: min(43%, 9rem); }
+.schema-impact-scroll td:first-child { color: var(--explorer-muted); }
+.schema-impact-scroll td:nth-child(2) { font-family: var(--font-mono); }
+.schema-impact-scroll td[colspan] { padding-block: 8px; }
+.schema-impact-scroll tr:last-child td { border-bottom: none; }
+.schema-impact-scroll tbody tr:is(:hover, :focus-within) { background: color-mix(in srgb, var(--explorer-accent) 9%, transparent); }
+.schema-impact-scroll .explorer-detail-value {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 24px;
+  margin: 0;
+  padding: 3px 0;
+  border: none;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: text;
+}
+.schema-impact-scroll button.explorer-detail-value { cursor: help; }
+.schema-impact-pager > span { margin-inline-end: auto; }
+.schema-impact-pager .cm-button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 4px;
+  color: inherit;
+}
+.schema-impact :is(.schema-impact-scroll, .explorer-detail-value, .cm-button):focus-visible {
+  outline: 2px solid var(--explorer-accent);
+  outline-offset: -2px;
+}
+@media (pointer: coarse) {
+  .schema-impact-pager .cm-button { min-width: 36px; min-height: 36px; }
+}
+@media (forced-colors: active) {
+  .schema-impact-scroll { scrollbar-color: auto; }
+  .schema-impact :focus-visible { outline-color: Highlight; }
+}

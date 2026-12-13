@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 200 800 600" width="800" height="600"
+     fill="none" aria-hidden="true" color-interpolation-filters="sRGB">
+  <style>
+    #dark {
+      --ink: #04947c; --light: #fff; --glint: #fff; --wire: #fff;
+      --radiance: #4fffe0; --air: #0fc5b6; --cast: #00897e;
+      --glass: #d4f6f6; --glass-center: #a3eadf; --edge: #efffff;
+      --foot: #70d1cb; --foot-shade: #12a99f; --deck: #84dddc; --deck-side: #d8ffff;
+      --orbit: #d0ffff; --inner-ring: #dcffff;
+      --cap: #0da18d; --cap-mid: #79d8cc; --cap-edge: #cefff8;
+      --joint: #005c52; --joint-edge: #5efad5;
+      --side: #dbfff6; --prism: #7ae6cd; --jade: #23b39d; --core: #038974;
+      --tier-light: #0fd5b2; --rim: #fbffff; --lip: #abfff0;
+      --glow-alpha: .42; --cast-alpha: .4; --air-alpha: .51;
+    }
+    #dark:target {
+      --ink: #60f7e2; --light: #d3fff9; --glint: #76ffed; --wire: #3fffe5;
+      --radiance: #00ffd5; --air: #00c6a4; --cast: #000d10;
+      --glass: #0b5e55; --glass-center: #001919; --edge: #2ebfae;
+      --foot: #00564f; --foot-shade: #001f1e; --deck: #004640; --deck-side: #009486;
+      --orbit: #00ebd7; --inner-ring: #00d5b9;
+      --cap: #005246; --cap-mid: #138c7a; --cap-edge: #73dacc;
+      --joint: #001718; --joint-edge: #00ab8e;
+      --side: #63ffe8; --prism: #13c6a9; --jade: #006354; --core: #003930;
+      --tier-light: #00ab91; --rim: #73ffe7; --lip: #12fedc;
+      --glow-alpha: .68; --cast-alpha: .68; --air-alpha: .16;
+    }
+  </style>
+  <g id="dark">
+    <defs>
+      <filter id="login-haze" x="-80%" y="-100%" width="260%" height="300%">
+        <feGaussianBlur stdDeviation="17"/>
+      </filter>
+      <filter id="login-bloom" x="-70%" y="-80%" width="240%" height="260%">
+        <feGaussianBlur stdDeviation="6"/>
+      </filter>
+      <filter id="login-edge" x="-40%" y="-80%" width="180%" height="260%">
+        <feGaussianBlur stdDeviation="2.2"/>
+      </filter>
+      <radialGradient id="login-aura">
+        <stop stop-color="var(--air)"/>
+        <stop offset=".48" stop-color="var(--air)" stop-opacity=".56"/>
+        <stop offset="1" stop-color="var(--air)" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="login-flare">
+        <stop stop-color="white"/>
+        <stop offset=".22" stop-color="var(--light)" stop-opacity=".9"/>
+        <stop offset=".55" stop-color="var(--radiance)" stop-opacity=".46"/>
+        <stop offset="1" stop-color="var(--radiance)" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="login-orbit" x2="0" y2="1">
+        <stop stop-color="var(--orbit)" stop-opacity="0"/>
+        <stop offset=".52" stop-color="var(--orbit)" stop-opacity=".28"/>
+        <stop offset=".94" stop-color="var(--orbit)" stop-opacity=".86"/>
+        <stop offset="1" stop-color="var(--orbit)"/>
+      </linearGradient>
+      <linearGradient id="login-dots">
+        <stop stop-color="var(--wire)" stop-opacity="0"/>
+        <stop offset=".28" stop-color="var(--wire)"/>
+        <stop offset=".85" stop-color="var(--wire)"/>
+        <stop offset="1" stop-color="var(--wire)" stop-opacity=".13"/>
+      </linearGradient>
+      <linearGradient id="login-wire" x2=".8" y2="1">
+        <stop stop-color="var(--wire)"/>
+        <stop offset=".45" stop-color="var(--light)"/>
+        <stop offset="1" stop-color="var(--wire)"/>
+      </linearGradient>
+      <path id="login-circuit" d="M313 335.5h18q27 0 27 27V430q0 23 24 23h22
+        M272 581.5h29q26 0 26-26V527q0-26 27-26h49
+        M688 479.5h-28q-25 0-25 25V519q0 15.5-16 15.5h-36"/>
+      <g id="login-node">
+        <circle r="19" fill="url(#login-flare)" opacity="var(--glow-alpha)"/>
+        <circle r="6" fill="white" stroke="var(--wire)" stroke-width=".8"/>
+      </g>
+      <linearGradient id="login-platform">
+        <stop stop-color="var(--foot)"/>
+        <stop offset=".15" stop-color="var(--foot-shade)"/>
+        <stop offset=".48" stop-color="var(--foot)"/>
+        <stop offset=".75" stop-color="var(--foot-shade)"/>
+        <stop offset="1" stop-color="var(--foot)"/>
+      </linearGradient>
+      <radialGradient id="login-deck" cx=".59" cy=".43" r=".69">
+        <stop stop-color="var(--foot-shade)"/>
+        <stop offset=".46" stop-color="var(--deck)"/>
+        <stop offset=".78" stop-color="var(--deck)"/>
+        <stop offset="1" stop-color="var(--deck-side)"/>
+      </radialGradient>
+      <path id="login-plinth" d="M326.5 595c0 7 5 12 17 17l114 50q35 15 70 0l114-50c12-5 18-10 18-17"/>
+      <radialGradient id="login-glass" cx=".56" cy=".48" r=".75">
+        <stop stop-color="var(--glass-center)" stop-opacity=".82"/>
+        <stop offset=".74" stop-color="var(--glass)" stop-opacity=".79"/>
+        <stop offset="1" stop-color="var(--edge)" stop-opacity=".75"/>
+      </radialGradient>
+      <linearGradient id="login-tile-rim" x1=".12" x2=".9" y2="1">
+        <stop stop-color="var(--light)"/>
+        <stop offset=".2" stop-color="var(--edge)"/>
+        <stop offset=".76" stop-color="var(--edge)" stop-opacity=".65"/>
+        <stop offset="1" stop-color="var(--glint)"/>
+      </linearGradient>
+      <g id="login-tile">
+        <rect x="8" y="23" width="117" height="113" rx="27" fill="var(--cast)"
+              opacity="var(--cast-alpha)" filter="url(#login-haze)"/>
+        <rect x="0" y="0" width="120" height="114" rx="27" fill="url(#login-glass)"/>
+        <path d="M3 41V27Q3 3 29 3h41M118 66v20q0 25-25 25H48" stroke="var(--glint)"
+              stroke-width="5" opacity=".34" filter="url(#login-bloom)"/>
+        <rect width="120" height="114" rx="27" stroke="url(#login-tile-rim)" stroke-width="1.5"/>
+      </g>
+      <linearGradient id="login-cylinder">
+        <stop stop-color="white"/>
+        <stop offset=".028" stop-color="var(--side)"/>
+        <stop offset=".088" stop-color="var(--prism)"/>
+        <stop offset=".225" stop-color="var(--jade)"/>
+        <stop offset=".42" stop-color="var(--core)"/>
+        <stop offset=".61" stop-color="var(--core)"/>
+        <stop offset=".78" stop-color="var(--jade)"/>
+        <stop offset=".92" stop-color="var(--prism)"/>
+        <stop offset=".993" stop-color="var(--side)"/>
+        <stop offset="1" stop-color="var(--rim)"/>
+      </linearGradient>
+      <radialGradient id="login-cap" cx=".78" cy=".76" r=".87">
+        <stop stop-color="var(--cap)"/>
+        <stop offset=".43" stop-color="var(--cap-mid)"/>
+        <stop offset=".84" stop-color="var(--cap-edge)"/>
+        <stop offset="1" stop-color="white"/>
+      </radialGradient>
+      <radialGradient id="login-joint">
+        <stop stop-color="var(--joint)"/>
+        <stop offset=".85" stop-color="var(--joint)"/>
+        <stop offset="1" stop-color="var(--joint-edge)"/>
+      </radialGradient>
+      <radialGradient id="login-refracted" cx=".78" cy=".94" r=".63">
+        <stop stop-color="var(--radiance)"/>
+        <stop offset=".61" stop-color="var(--tier-light)" stop-opacity=".66"/>
+        <stop offset="1" stop-color="var(--tier-light)" stop-opacity="0"/>
+      </radialGradient>
+      <path id="login-wall" d="M-93 0v46a93 35.4 0 0 0 186 0V0"/>
+      <path id="login-lip" d="M-93 0a93 35.4 0 0 0 186 0"/>
+      <g id="login-band">
+        <use href="#login-wall" fill="url(#login-cylinder)"/>
+        <use href="#login-wall" fill="url(#login-refracted)" opacity=".32"/>
+        <use href="#login-wall" stroke="var(--radiance)" stroke-width="4" filter="url(#login-bloom)" opacity=".79"/>
+        <use href="#login-wall" stroke="var(--rim)" stroke-width="1.45"/>
+      </g>
+      <g id="login-seam">
+        <ellipse rx="93" ry="35.4" fill="url(#login-joint)" stroke="var(--lip)" stroke-width="1.6"/>
+        <use href="#login-lip" stroke="var(--radiance)" stroke-width="4" filter="url(#login-edge)" opacity=".42"/>
+      </g>
+      <g id="login-spark">
+        <ellipse rx="62" ry="20" fill="url(#login-flare)" opacity=".47"/>
+        <ellipse rx="31" ry="6.5" fill="url(#login-flare)"/>
+        <ellipse rx="10" ry="1.5" fill="white" filter="url(#login-edge)"/>
+      </g>
+    </defs>
+
+    <!-- The orbit and the three connection paths sit behind the glass. -->
+    <ellipse cx="477" cy="557" rx="383" ry="234" fill="url(#login-aura)" opacity="var(--air-alpha)"/>
+    <ellipse cx="498" cy="632" rx="258" ry="121" fill="url(#login-aura)" opacity=".36"/>
+    <ellipse cx="510" cy="643" rx="266" ry="89" stroke="url(#login-orbit)" stroke-width="1.25"/>
+    <ellipse cx="512" cy="637" rx="232" ry="77" stroke="url(#login-orbit)" opacity=".28"/>
+    <use href="#login-spark" transform="translate(694 707) rotate(-16) scale(1.48 .7)"/>
+    <path d="M349 333C385 293 439 270 493 270c104 0 182 76 195 174"
+          stroke="url(#login-dots)" stroke-width="2.1" stroke-dasharray=".1 10.4" stroke-linecap="round"/>
+    <use href="#login-circuit" stroke="var(--radiance)" stroke-width="6" filter="url(#login-bloom)" opacity="var(--glow-alpha)"/>
+    <use href="#login-circuit" stroke="url(#login-wire)" stroke-width="2.4"/>
+
+    <!-- Pedestal with a double-polished front edge. -->
+    <path d="M326.5 595v35q0 10 17 17l114 49q35 15 70 0l114-49q18-7 18-17v-35"
+          fill="url(#login-platform)" opacity=".64"/>
+    <path d="M326.5 595q0-10 17-17l114-48q35-15 70 0l114 48q18 7 18 17c0 7-6 12-18 17l-114 50q-35 15-70 0l-114-50c-12-5-17-10-17-17Z"
+          fill="url(#login-deck)" stroke="var(--edge)" stroke-opacity=".65"/>
+    <ellipse cx="493" cy="591" rx="112" ry="39" fill="var(--cast)" fill-opacity=".13" stroke="var(--inner-ring)" stroke-opacity=".54"/>
+    <ellipse cx="482" cy="601" rx="84" ry="19" fill="var(--cast)" opacity=".58" filter="url(#login-bloom)"/>
+    <use href="#login-plinth" stroke="var(--radiance)" stroke-width="4.5" filter="url(#login-bloom)"/>
+    <use href="#login-plinth" stroke="var(--glint)" stroke-width="1.7"/>
+    <use href="#login-spark" transform="translate(502 669) scale(.92 .81)"/>
+
+    <!-- All three tiers use the same front wall and elliptical joint. -->
+    <g transform="translate(492.5 395.5)">
+      <rect x="-93" y="-23" width="186" height="208" rx="50" fill="var(--radiance)"
+            opacity="var(--glow-alpha)" filter="url(#login-haze)"/>
+      <g transform="translate(0 122)">
+        <use href="#login-band"/>
+        <use href="#login-wall" fill="url(#login-refracted)"/>
+        <use href="#login-lip" y="46" stroke="white" stroke-width="2"/>
+        <use href="#login-seam"/>
+        <use href="#login-spark" transform="translate(51 75) rotate(-14)"/>
+      </g>
+      <g transform="translate(0 60)">
+        <use href="#login-band"/>
+        <use href="#login-seam"/>
+        <use href="#login-spark" transform="translate(60 73) rotate(-17) scale(.63 .45)"/>
+      </g>
+      <use href="#login-band"/>
+      <use href="#login-spark" transform="translate(61 72) rotate(-18) scale(.67 .61)"/>
+      <ellipse rx="93" ry="35.4" fill="url(#login-cap)" stroke="var(--light)" stroke-width="1.9"/>
+      <use href="#login-lip" stroke="var(--radiance)" stroke-width="5" filter="url(#login-bloom)"/>
+      <use href="#login-lip" stroke="white" stroke-width="1.6"/>
+    </g>
+
+    <use href="#login-tile" transform="translate(186.5 265.5) scale(1.033 1.035)"/>
+    <use href="#login-tile" transform="translate(147 526) scale(1.03 .965)"/>
+    <use href="#login-tile" transform="translate(689 419) scale(.987 1.01)"/>
+    <g stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.5">
+      <path d="M249.5 312v12m-21 11v-7q0-4 4-4h34q4 0 4 4v7"/>
+      <rect x="240.5" y="294" width="18" height="18" rx="2"/>
+      <rect x="219.5" y="335" width="18" height="18" rx="2"/>
+      <rect x="261.5" y="335" width="18" height="18" rx="2"/>
+      <path d="M190 561.5l18.5 17.5-18.5 17.5m27 0h22" stroke-width="5.5"/>
+      <path d="M724 464l24-13q1.5-.8 3 0l24 13q2 1 0 2l-24 12q-1.5.8-3 0l-24-12q-2-1 0-2Z
+               M723 479l25 12.5q1.5.8 3 0l25-12.5M723 493l25 12.5q1.5.8 3 0l25-12.5"/>
+    </g>
+    <use href="#login-node" x="313" y="335.5"/>
+    <use href="#login-node" x="361" y="442.5"/>
+    <use href="#login-node" x="272" y="581.5"/>
+    <use href="#login-node" x="629.5" y="532"/>
+    <use href="#login-node" x="688" y="479.5"/>
+  </g>
+</svg>

@@ -1,0 +1,207 @@
+/* The header keeps its existing dimensions; the management canvas starts below it. */
+.workspace[data-management] {
+  --management-gutter: 36px;
+  --management-ink: #092432;
+  --management-muted: #3f6271;
+  --management-accent: #006e52;
+  --management-edge: #f1fffd;
+  --management-rule: #a7cbd2;
+  --management-soft: #d5f2ed;
+  --management-surface: linear-gradient(120deg, #e4f4f8d9, #e2effbd9 60%, #d8eff4dc);
+  --management-field: linear-gradient(115deg, #f3fbffd9, #e6f2fad9);
+  --management-field-edge: #f6fffe;
+  --management-primary: linear-gradient(158deg, #0fa67e, #007155 56%, #004a3d);
+  --management-shadow: inset 0 1px 3px #fff, inset 0 0 23px #ffffff7a, 0 14px 30px -14px #278d8e65;
+  --management-radius: 18px;
+  --ribbon-edge: #effffa;
+  --ribbon-shadow: #36deb091;
+  --ribbon-tint: #24caa47d;
+  --ribbon-soft: #83e2c555;
+  --ribbon-end: #48cba667;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 3% 0%, #9bded6a8, transparent 56%),
+    radial-gradient(ellipse at 96% 91%, #bdece3, transparent 37%),
+    linear-gradient(125deg, #d2e9ef, #e5f2fb 55%, #c6dfee);
+}
+:root[data-theme="cm-dark"] .workspace[data-management] {
+  --management-ink: #eefaf6;
+  --management-muted: #b8d2cd;
+  --management-accent: #6ff3d0;
+  --management-edge: #368477;
+  --management-rule: #305750;
+  --management-soft: #103b32;
+  --management-surface: linear-gradient(135deg, #062c25ed, #021a16f2 54%, #051b18f5);
+  --management-field: linear-gradient(135deg, #092c25cc, #051b19d9);
+  --management-field-edge: #398775;
+  --management-primary: linear-gradient(158deg, #008668, #04503d 52%, #073c2f);
+  --management-shadow: inset 0 1px 2px #7ff8d448, inset 0 0 20px #15aa7a1c, 0 12px 26px -18px #000b;
+  --ribbon-edge: #29edba;
+  --ribbon-shadow: #0feeb082;
+  --ribbon-tint: #08715375;
+  --ribbon-soft: #04664d63;
+  --ribbon-end: #09ab7470;
+  background: radial-gradient(ellipse at 84% 70%, #00322780, transparent 44%),
+    linear-gradient(125deg, #03120f, #01100f 50%, #011612);
+}
+.workspace[data-management] .header-inner {
+  width: calc(100% - 2 * var(--management-gutter));
+  max-width: none;
+  margin-inline: auto;
+}
+.workspace[data-management] .workspace-main {
+  --fb-ink: var(--management-ink);
+  --fb-muted: var(--management-muted);
+  --fb-line: var(--management-rule);
+  --fb-soft: var(--management-soft);
+  --panel-inset: 20px 24px 24px;
+  isolation: isolate;
+  position: relative;
+  width: auto;
+  max-width: none;
+  margin-inline: var(--management-gutter);
+  min-width: 0;
+  padding-block: 22px 40px;
+  color: var(--management-ink);
+  font: 400 1rem/1.45 "Segoe UI", Inter, system-ui, sans-serif;
+}
+.management-art {
+  position: fixed;
+  z-index: -1;
+  inset: var(--workspace-bar-height) 0 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 20% 13% at 60% 1%, var(--ribbon-soft), transparent),
+    radial-gradient(ellipse 26% 18% at 16% 96%, var(--ribbon-soft), transparent),
+    radial-gradient(ellipse 18% 16% at 93% 92%, var(--ribbon-soft), transparent);
+}
+.management-wave {
+  position: absolute;
+  left: -2%;
+  width: 104%;
+  height: clamp(145px, 24vw, 390px);
+  filter: drop-shadow(0 -3px 11px var(--ribbon-shadow));
+  --contour: shape(from 0 73%, curve to 25% 33% with 12% 41% / 17% 27%,
+    curve to 66% 80% with 40% 37% / 51% 82%, curve to 100% 35% with 80% 80% / 94% 53%,
+    line to 100% 53%, curve to 66% 81% with 86% 73% / 75% 83%,
+    curve to 29% 45% with 51% 82% / 45% 43%, curve to 5% 105% with 17% 43% / 9% 79%, line to 0 105%, close);
+}
+.management-wave::before, .management-wave::after {
+  content: ""; position: absolute; inset: 0; clip-path: var(--contour);
+}
+.management-wave::before {
+  clip-path: shape(from 0 73%, curve to 25% 33% with 12% 41% / 17% 27%,
+    curve to 66% 80% with 40% 37% / 51% 82%, curve to 100% 35% with 80% 80% / 94% 53%,
+    line to 100% calc(35% + 1.5px), curve to 66% calc(80% + 1.5px) with 94% calc(53% + 1.5px) / 80% calc(80% + 1.5px),
+    curve to 25% calc(33% + 1.5px) with 51% calc(82% + 1.5px) / 40% calc(37% + 1.5px),
+    curve to 0 calc(73% + 1.5px) with 17% calc(27% + 1.5px) / 12% calc(41% + 1.5px), close);
+  background: linear-gradient(105deg, transparent, var(--ribbon-edge) 18%, var(--ribbon-soft) 43%, var(--ribbon-edge) 82%, transparent);
+}
+.management-wave::after {
+  transform: translateY(1.5px);
+  background: radial-gradient(ellipse 21% 25% at 20% 53%, var(--ribbon-tint), transparent),
+    linear-gradient(153deg, transparent 5%, var(--ribbon-tint) 17%, var(--ribbon-soft) 32%, transparent 49%, var(--ribbon-end) 86%, transparent);
+}
+.management-wave-top {
+  top: clamp(-112px, -6.45vw, -42px); left: 34%; width: 116%;
+  mask-image: linear-gradient(90deg, transparent, black 16%, black 88%, transparent);
+}
+.management-wave-bottom { bottom: clamp(-36px, -1.4vw, -10px); }
+[data-management="/configuracoes"] .management-wave-bottom { bottom: clamp(-150px, -8.4vw, -40px); }
+:root[data-layout="b"] [data-management="/configuracoes"] .management-wave-bottom { bottom: clamp(-95px, -5vw, -25px); }
+@supports not (clip-path: shape(from 0 0, line to 100% 0, line to 0 100%, close)) {
+  .management-wave { height: 21vw; border-radius: 50%; border-top: 1px solid var(--ribbon-edge); }
+  .management-wave::before, .management-wave::after { display: none; }
+}
+.workspace[data-management] .settings-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 6px 14px; min-height: 36px; border: 1px solid var(--management-field-edge);
+  border-radius: 10px; background: var(--management-field); color: var(--management-accent); font-weight: 500; text-decoration: none;
+  box-shadow: var(--management-shadow);
+}
+.workspace[data-management] .settings-link:is(:hover,:focus-visible) { background: var(--management-soft); }
+.workspace[data-management] .workspace-main :is(.invitations-history, .mail-history, .cm-tabs-content--folder) {
+  min-width: 0; padding: var(--panel-inset); border: 1px solid var(--management-edge); border-radius: var(--management-radius);
+  background: var(--management-surface); box-shadow: var(--management-shadow);
+}
+.workspace[data-management] .panel-title.cm-text {
+  color: var(--management-ink); font: 600 var(--workspace-heading-size)/1.3 "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em;
+}
+.workspace[data-management] .workspace-folder-tabs { min-width: 0; }
+.workspace[data-management] .cm-tabs-list--folder {
+  display: flex; gap: 4px; padding: 0 14px;
+  background: transparent; border: 0; min-width: 0; max-width: 100%;
+}
+.workspace[data-management] .cm-tabs-trigger--folder {
+  --cm-folder-tab-accent: var(--management-accent);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  flex: none; min-width: max-content; min-height: 36px;
+  margin: 0; padding: 6px 16px;
+  border: 1px solid var(--management-edge); border-radius: 10px 10px 3px 3px;
+  color: var(--management-muted); background: var(--management-field); box-shadow: none;
+  font: 500 .8125rem/1.2 "Segoe UI", system-ui, sans-serif;
+}
+.workspace[data-management] .cm-tabs-trigger--folder::before { display: none; }
+.workspace[data-management] .cm-tabs-trigger--folder svg { width: 1.25em; height: 1.25em; }
+.workspace[data-management] .cm-tabs-trigger--folder[aria-selected="true"] {
+  background: linear-gradient(155deg, #f1fffa, #bdf2df 60%, #94e8c9);
+  box-shadow: inset 0 1px 8px white, 0 2px 12px #3abf8c52; color: #073c33; border-color: #e5fff3;
+}
+:root[data-theme="cm-dark"] .workspace[data-management] .cm-tabs-trigger--folder {
+  color: #d1e7df; border-color: #326657; background: linear-gradient(145deg, #0d362e, #06251f);
+}
+:root[data-theme="cm-dark"] .workspace[data-management] .cm-tabs-trigger--folder[aria-selected="true"] {
+  border-color: #55dcb0; background: linear-gradient(145deg,#136d50,#092d23 80%);
+  color: #f2fff8; box-shadow: inset 0 0 10px #21cea069, 0 0 10px #15ad7d42;
+}
+:root[data-layout="b"] .workspace[data-management] .cm-tabs-trigger--folder svg { display: none; }
+.workspace[data-management] .workspace-folder-tabs .cm-form { min-width: 0; max-width: none; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.workspace[data-management] .settings-switch-row .cm-switch {
+  --switch-length: 40px;
+  --switch-height: 22px;
+  width: var(--switch-length); height: var(--switch-height); padding: 2px;
+}
+.workspace[data-management] .settings-switch-row .cm-switch__thumb {
+  height: calc(var(--switch-height) - 4px); width: calc(var(--switch-height) - 4px);
+}
+.workspace[data-management] .settings-switch-row .cm-switch__thumb[data-state="checked"] {
+  transform: translateX(calc(var(--switch-length) - var(--switch-height)));
+}
+.workspace[data-management] .settings-save-row {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--management-rule);
+}
+.workspace[data-management] :is(.security-google-settings, .smtp-form) .cm-floating-field__control:has(:is(input, button):disabled) {
+  background: color-mix(in srgb, var(--management-muted) 8%, transparent);
+  border-color: color-mix(in srgb, var(--management-rule) 65%, transparent);
+  box-shadow: none;
+}
+.workspace[data-management] .workspace-main .cm-button[type="submit"]:not(.cm-button--ghost) {
+  min-height: 38px; padding: 7px 18px; border: 1px solid #40a989; border-radius: 10px;
+  background: var(--management-primary); color: #f6fff9; box-shadow: inset 0 1px 4px #73e1ae66, 0 5px 15px -7px #128b6266;
+  font-size: .875rem; font-weight: 600;
+}
+.workspace[data-management] .workspace-main .cm-button[type="submit"]:enabled:hover { filter: brightness(1.1); }
+.workspace[data-management] .cm-tabs-trigger--folder:focus-visible,
+.workspace[data-management] .workspace-main .cm-button:focus-visible { outline: 2px solid var(--management-accent); outline-offset: -3px; }
+
+@media (min-width: 761px) and (max-width: 800px) {
+  .workspace[data-management] { --management-gutter: 24px; }
+}
+@media (max-width: 760px) {
+  .workspace[data-management] { --management-gutter: 16px; --management-radius: 14px; }
+  .workspace[data-management] .workspace-main { --panel-inset: 16px; padding-block: 18px 28px; }
+  .workspace[data-management] .settings-link { min-height: 40px; }
+  .workspace[data-management] .cm-tabs-list--folder { overflow-x: auto; scrollbar-width: thin; gap: 3px; }
+  .workspace[data-management] .cm-tabs-trigger--folder { padding-inline: 12px; border-radius: 10px 10px 0 0; gap: 6px; }
+  .workspace[data-management] .workspace-main .cm-button[type="submit"]:not(.cm-button--ghost) { min-height: 42px; }
+}
+@media (forced-colors: active) {
+  .management-art { display: none; }
+  .workspace[data-management] .cm-tabs-trigger--folder[aria-selected="true"] { border-bottom: 3px solid Highlight; }
+  .workspace[data-management] .workspace-main :focus-visible { outline-color: Highlight; }
+}

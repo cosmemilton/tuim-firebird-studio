@@ -1,0 +1,48 @@
+.workspace-folder-tabs > .cm-tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.workspace-folder-tabs > .cm-tabs > .cm-tabs-content--folder {
+  grid-area: 2 / 1;
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 30px);
+}
+
+/* Override CM's [hidden] rule inside its own cascade layer so every panel sizes the row. */
+@layer cm.reset {
+  .workspace-folder-tabs > .cm-tabs > .cm-tabs-content--folder[hidden] {
+    display: block !important;
+  }
+}
+
+.workspace-folder-tabs > .cm-tabs > .cm-tabs-content--folder[hidden] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (forced-colors: none) {
+  /* The object editor keeps CM's per-tab accent stripe. Management and
+     extraction already provide their own tab backgrounds. */
+  :root[data-theme="cm-dark"] .fb-object-workspace .cm-tabs-trigger--folder {
+    background: var(--color-card);
+    border-color: var(--obj-rule);
+    color: var(--color-muted-foreground);
+  }
+  :root[data-theme="cm-dark"] .fb-object-workspace .cm-tabs-trigger--folder[aria-selected="true"] {
+    color: var(--obj-ink);
+    background: var(--obj-hover);
+    border-color: color-mix(in srgb, var(--obj-accent) 60%, var(--obj-rule));
+    box-shadow: inset 0 -3px 10px #00e7b910, 0 1px var(--obj-hover);
+  }
+  :root[data-theme="cm-dark"] .workspace-folder-tabs .cm-tabs-trigger--folder:enabled[aria-selected="false"]:hover {
+    background: var(--color-muted);
+    color: var(--color-foreground);
+    border-color: var(--fb-accent);
+  }
+  :root[data-theme="cm-dark"] .workspace-folder-tabs .cm-tabs-trigger--folder:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: -4px;
+    z-index: 3;
+  }
+}

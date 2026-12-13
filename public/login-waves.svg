@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 940" preserveAspectRatio="none">
+  <style>
+    #line { display: none }
+    #line:target { display: inline }
+    #line:target ~ .flow { display: none }
+  </style>
+  <defs>
+    <linearGradient id="ribbon" x1="0" x2="1" y1="0.9" y2="0">
+      <stop stop-color="#2aebd2" stop-opacity="0"/>
+      <stop offset=".49" stop-color="#00cfad" stop-opacity=".18"/>
+      <stop offset=".77" stop-color="#00bfa0" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#009586" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="thread">
+      <stop stop-color="#31dacf" stop-opacity="0"/>
+      <stop offset=".36" stop-color="#84faff" stop-opacity=".6"/>
+      <stop offset=".59" stop-color="#fff"/>
+      <stop offset=".71" stop-color="#b5f9ee" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#26ffe8" stop-opacity=".38"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff"/><stop offset=".05" stop-color="#9effe8" stop-opacity=".86"/>
+      <stop offset=".23" stop-color="#07ffca" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#06eebd" stop-opacity="0"/>
+    </radialGradient>
+    <path id="sweep" d="M 220 284 C 446 176 670 188 1210 0"/>
+    <path id="curve" d="M 190 362 C 662 286 849 71 964 -7"/>
+    <filter id="blur" x="-40%" y="-100%" width="180%" height="300%">
+      <feGaussianBlur stdDeviation="17"/>
+    </filter>
+  </defs>
+  <g id="line">
+    <path d="M-8 190 Q610 324 1680 38 L1680 -4 Q470 331 -8 248Z" fill="url(#ribbon)"/>
+    <path d="M-8 208 Q760 302 1680 125 L1680 43 Q628 327 -8 289Z" fill="url(#ribbon)"/>
+    <g fill="none" stroke="url(#thread)">
+      <path d="M-8 204 C600 302 1040 116 1680 125 M-8 288 Q910 195 1680 43"/>
+    </g>
+    <ellipse cx="1011" cy="154" rx="252" ry="30" transform="rotate(-8 1011 154)" fill="url(#light)" opacity=".6"/>
+    <path d="M0 940 C700 970 1160 912 1680 730 L1680 941Z" fill="url(#ribbon)"/>
+    <path d="M0 895 Q803 962 1680 838 L1680 941 H0Z" fill="url(#ribbon)"/>
+    <g fill="none" stroke="url(#thread)">
+      <path d="M0 940 C700 970 1160 912 1680 730 M0 895 Q803 962 1680 838"/>
+    </g>
+    <ellipse cx="1380" cy="823" rx="230" ry="30" transform="rotate(-15 1380 823)" fill="url(#light)" opacity=".72"/>
+  </g>
+  <g class="flow" opacity=".94">
+    <path d="M 220 284 C 446 176 670 188 1210 0 H 1460 C 1120 231 947 14 220 284 Z" fill="url(#ribbon)"/>
+    <path d="M 190 362 C 662 286 849 71 964 -7 L 1260 -9 C 761 170 463 165 190 362 Z" fill="url(#ribbon)"/>
+    <g fill="none" stroke="url(#thread)">
+      <use href="#sweep" stroke-width="7" filter="url(#blur)"/><use href="#curve" stroke-width="6" filter="url(#blur)"/>
+      <use href="#sweep"/><use href="#curve"/>
+    </g>
+    <ellipse cx="823" cy="116" rx="177" ry="34" transform="rotate(-21 823 116)" fill="url(#light)" opacity=".8"/>
+  </g>
+  <g class="flow" transform="translate(-10 940) scale(1 -1)">
+    <path d="M 0 172 C 335 136 442 24 702 -5 H 0 Z" fill="url(#ribbon)"/>
+    <path d="M 0 287 C 157 232 301 61 497 28 L 797 -10 C 530 36 272 213 0 232 Z" fill="url(#ribbon)"/>
+    <g fill="none" stroke="url(#thread)">
+      <path d="M 0 289 C 267 181 218 54 702 -5" />
+      <path d="M 0 232 C 262 209 505 50 789 -7" />
+    </g>
+    <ellipse cx="197" cy="193" rx="220" ry="31" transform="rotate(-23 197 193)" fill="url(#light)" opacity=".72"/>
+  </g>
+</svg>

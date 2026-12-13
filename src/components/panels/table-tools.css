@@ -1,0 +1,28 @@
+.table-review, .table-field-picker {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.table-field-picker {
+  max-height: min(32vh, 280px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  overflow: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+.table-review .cm-text { color: var(--fb-ink); font: 400 .875rem/1.5 var(--font-family); }
+.table-review h3.cm-text { font-size: 1rem; font-weight: 600; }
+.table-tools .cm-form__actions { flex-wrap: wrap; }
+.table-audit .meta-output { min-width: 0; margin-bottom: 12px; }
+.table-audit .meta-output-bar [role="status"] { flex: 1 1 14rem; font-size: .875rem; color: var(--fb-ink, inherit); }
+.table-audit .meta-preview {
+  height: min(46svh, 420px);
+  max-width: 100%;
+  overflow: auto;
+  font: .8125rem/1.55 var(--font-mono, monospace);
+  background: var(--fb-panel, transparent);
+  color: var(--fb-ink, inherit);
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 24%, transparent);
+}

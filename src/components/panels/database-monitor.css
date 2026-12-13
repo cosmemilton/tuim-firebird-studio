@@ -1,0 +1,52 @@
+.database-monitor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+  background: var(--explorer-glass);
+  border: 1px solid var(--explorer-edge);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--explorer-shadow);
+}
+.database-monitor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.database-monitor-header h2.cm-text {
+  color: var(--obj-ink);
+  font-size: var(--explorer-heading);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.database-monitor-header .cm-button {
+  min-height: 36px;
+  font-size: var(--explorer-label);
+  font-weight: 500;
+}
+.database-monitor > .cm-text, .database-monitor-status {
+  color: var(--obj-muted);
+  font-size: var(--explorer-label);
+  line-height: 1.45;
+}
+.database-monitor-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 12px;
+  margin: 0 0 10px;
+}
+/* The overview hides a redundant fact in layout B. Both monitor metrics are essential. */
+.database-monitor.obj-surface .database-monitor-counts .fb-fact {
+  display: flex;
+  grid-column: auto;
+}
+.database-monitor-counts .fb-fact dd {
+  font-size: var(--explorer-title);
+  font-variant-numeric: tabular-nums;
+}
+.database-monitor-status time { font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) {
+  .database-monitor-header .cm-button { min-height: 42px; }
+}

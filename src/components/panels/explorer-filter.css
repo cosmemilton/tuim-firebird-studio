@@ -1,0 +1,74 @@
+.connection-explorer .catalog-filter {
+  container-type: inline-size;
+  --filter-fill: linear-gradient(102deg, #e0f3f2, #eaf5f8 25%, #eff8fb 57%, #e6f2f7 96%);
+  --filter-edge: #f3fcfd;
+  --filter-shadow: inset 0 1px 2px #ffffffb3, inset 0 -4px 7px #ffffffa8, 0 4px 10px #337d8521;
+  --filter-text: #30576b;
+  --filter-kbd-edge: #c6dfe3;
+  --filter-kbd-fill: #e2eff2;
+  --filter-kbd-shadow: inset 0 1px 1px #ffffff70, 0 1px 2px #346a7324;
+  min-inline-size: 0;
+}
+
+.connection-explorer .catalog-filter .cm-floating-field__control {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 8px 0 10px;
+  gap: 6px;
+  border: 1px solid var(--filter-edge);
+  border-radius: 10px;
+  background: var(--filter-fill);
+  box-shadow: var(--filter-shadow);
+}
+
+.connection-explorer .catalog-filter .cm-input__control {
+  min-inline-size: 0;
+  padding-inline: 0;
+  color: var(--explorer-ink);
+  font-size: var(--explorer-text);
+}
+
+.connection-explorer .catalog-filter .cm-input__control::placeholder,
+.connection-explorer .catalog-filter .cm-floating-field__adornment {
+  color: var(--filter-text);
+}
+
+.connection-explorer .catalog-filter .cm-input__control::placeholder {
+  opacity: .96;
+}
+
+.connection-explorer .catalog-filter .cm-floating-field__adornment svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.65;
+}
+
+.connection-explorer .catalog-filter .catalog-key {
+  display: block;
+  padding: 2px 5px;
+  font: 400 var(--explorer-small)/1.3 "Segoe UI", sans-serif;
+  white-space: nowrap;
+  border: 1px solid var(--filter-kbd-edge);
+  border-radius: 7px;
+  background: var(--filter-kbd-fill);
+  box-shadow: var(--filter-kbd-shadow);
+}
+
+:root[data-theme="cm-dark"] .connection-explorer .catalog-filter {
+  --filter-fill: linear-gradient(100deg, #0b1e1c, #0b1e1d 55%, #0c1e1d);
+  --filter-edge: #4b6f6b;
+  --filter-shadow: inset 0 1px 1px #77a69e45, inset 0 -3px 5px #709c871a, 0 1px 1px #6a91882b;
+  --filter-text: #b5c9ca;
+  --filter-kbd-fill: #0c2120;
+  --filter-kbd-edge: #263c3b;
+  --filter-kbd-shadow: inset 0 1px 2px #c4e0d419, 0 2px 4px #010b0a61;
+}
+
+@container (max-width: 273px) {
+  .connection-explorer .catalog-filter .cm-floating-field__adornment:has(.catalog-key) { display: none; }
+}
+@media (pointer: coarse) {
+  .connection-explorer .catalog-filter .cm-input__control { font-size: 1rem; }
+  .connection-explorer .catalog-filter .cm-floating-field__control { min-height: 44px; }
+}

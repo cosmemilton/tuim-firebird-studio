@@ -1,0 +1,109 @@
+.structure-compare {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  color: var(--explorer-ink);
+  background: var(--explorer-glass);
+  border: 1px solid var(--explorer-edge);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--explorer-shadow);
+}
+.structure-compare h2.cm-text {
+  font-size: var(--explorer-heading);
+  font-weight: 600;
+  line-height: 1.3;
+  color: inherit;
+}
+.structure-compare :is(p.cm-text, .sql-results-status, .structure-compare-status) {
+  color: var(--explorer-muted);
+  font-size: var(--explorer-label);
+  line-height: 1.45;
+}
+.structure-compare-controls, .structure-compare-grids, .structure-compare-list {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+}
+.structure-compare-controls {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+.structure-compare-swap { display: grid; }
+.structure-compare-swap svg + svg { margin-top: -6px; }
+.structure-compare .cm-button {
+  min-height: 36px;
+  font-size: var(--explorer-text);
+  font-weight: 500;
+}
+.structure-compare .cm-button[aria-label="Inverter bancos"] { min-width: 36px; }
+.structure-compare-summary { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.structure-compare-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex: none; }
+.structure-compare-summary .cm-button { min-height: 30px; padding-block: 3px; font-size: var(--explorer-label); }
+.structure-compare .cm-button[aria-pressed="true"] { outline: 1px solid currentColor; outline-offset: -4px; }
+.structure-compare :is(.cm-input, .cm-select) { min-width: 0; width: 100%; }
+.structure-compare :is(.cm-input__control, .cm-select__trigger) {
+  font-size: var(--explorer-text);
+  color: var(--explorer-ink);
+}
+.structure-compare-grids {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 14px;
+}
+.structure-compare-list { grid-template-columns: minmax(0, 1fr); }
+.structure-compare .object-grid-scroll {
+  max-height: clamp(160px, 32svh, 280px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--detail-scroll-thumb) var(--detail-scroll-track);
+  overscroll-behavior-y: contain;
+}
+.structure-compare .object-grid { width: 100%; font-size: var(--explorer-label); }
+.structure-compare .object-grid :is(th, td) { padding: 6px 8px; min-width: 8ch; overflow-wrap: normal; }
+.structure-compare .object-grid td { white-space: pre; }
+.structure-compare .object-grid :is(th, td):last-child { min-width: 12ch; white-space: normal; }
+.structure-compare .object-grid tbody tr:hover { background: var(--obj-hover); }
+/* The grids share the remaining workspace. Keep controls and headings outside each scroller. */
+@media (min-width: 1001px) {
+  .connection-explorer:has(.structure-compare-grids) {
+    block-size: calc(100dvh - var(--workspace-bar-height));
+    min-block-size: min-content;
+  }
+  .catalog-workarea:has(.structure-compare-grids) {
+    align-self: stretch;
+    grid-template-rows: auto minmax(min-content, 1fr);
+  }
+  :is(.catalog-documents, .catalog-workspace-view):has(.structure-compare-grids) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .structure-compare:has(.structure-compare-grids) { grid-template-rows: repeat(4, auto) minmax(min-content, 1fr); }
+  .structure-compare-grids { align-items: stretch; }
+  .structure-compare-list { grid-template-rows: auto minmax(min-content, 1fr); }
+  .structure-compare-list .object-result { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .structure-compare .object-grid-scroll {
+    contain: size;
+    min-block-size: 6lh;
+    max-height: none;
+  }
+}
+@media (min-width: 1001px) and (max-height: 700px) {
+  .structure-compare { padding: 10px; gap: 5px; }
+  .structure-compare-list { gap: 6px; }
+}
+@container (max-width: 660px) {
+  .structure-compare-summary { flex-wrap: wrap; }
+  .structure-compare-actions { flex: 1 0 100%; }
+  .structure-compare-actions .cm-button { padding-inline: 9px; }
+  .structure-compare-grids { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 570px) {
+  .structure-compare-controls { grid-template-columns: minmax(0, 1fr) auto; }
+  .structure-compare-controls > :last-child { grid-column: 1 / -1; }
+  .structure-compare-controls > :nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
+  .structure-compare .cm-button { min-height: 40px; }
+  .structure-compare .object-grid :is(th, td) { padding-inline: 6px; }
+  .structure-compare .object-grid :is(th, td):last-child { min-width: 9ch; }
+}

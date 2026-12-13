@@ -1,0 +1,56 @@
+{
+  "name": "firebird-console",
+  "version": "0.1.2",
+  "private": true,
+  "description": "Tuim Firebird Studio — administração e suporte para bancos Firebird na web e no desktop",
+  "engines": {
+    "node": ">=24.13 <25"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build --webpack && node scripts/prepare-standalone.mjs",
+    "start": "node scripts/start.mjs",
+    "desktop": "node scripts/desktop.mjs",
+    "setup": "tsx scripts/setup.ts",
+    "backup": "node scripts/backup.mjs",
+    "typecheck": "tsc --noEmit",
+    "check:architecture": "node scripts/check-architecture.mjs",
+    "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@iconify/react": "^6.0.0",
+    "better-auth": "1.7.30",
+    "better-call": "1.4.6",
+    "cosmemilton-ui": "3.22.7",
+    "jose": "6.3.1",
+    "lucide-react": "0.553.0",
+    "next": "^16.2.9",
+    "node-firebird-driver-native": "3.7.1",
+    "nodemailer": "10.6.6",
+    "qrcode.react": "4.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "8.0.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/smtp-server": "3.5.13",
+    "postal-mime": "4.2.1",
+    "smtp-server": "3.21.11",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3"
+  },
+  "allowScripts": {
+    "node-firebird-native-api@3.3.0": true
+  },
+  "overrides": {
+    "node-gyp": {
+      "tar": "8.1.7"
+    }
+  }
+}

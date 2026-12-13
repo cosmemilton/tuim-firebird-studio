@@ -1,0 +1,105 @@
+/* The browser-like strip is scrollable when more objects are opened. */
+.catalog-header {
+  --catalog-tab-height: 36px;
+  --catalog-strip-height: calc(var(--catalog-tab-height) + 9px);
+}
+.connection-explorer .catalog-tabs {
+  padding: 4px 6px;
+  margin-inline: calc(-1 * clamp(12px, 1.16vw, 21px));
+  gap: 4px;
+  border-top: 1px solid var(--explorer-edge);
+  background:
+    radial-gradient(ellipse 27% 260% at 27% 0%, #f1f9fb 0%, transparent 90%),
+    radial-gradient(ellipse 17% 200% at 65% -28%, #acd9d7 0%, transparent 98%),
+    linear-gradient(176deg, #d9eff1 10%, #cfe9eb 54%, #dbeef5);
+  scrollbar-width: thin;
+}
+.connection-explorer .catalog-tab-group > [role="tab"] {
+  min-height: var(--catalog-tab-height);
+  padding-inline: 14px;
+  gap: 8px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.connection-explorer .catalog-tab-group > [role="tab"] .cm-button__icon {
+  --cm-icon-size: 18px;
+}
+.connection-explorer .catalog-tab-group > [role="tab"] .cm-button__icon svg {
+  stroke-width: 1.7px;
+}
+.connection-explorer .catalog-tab-group[data-current="true"] {
+  color: #f7fffc;
+  border-radius: 11px;
+  background: linear-gradient(158deg, #188661 1%, #08775c 48%, #006551);
+  box-shadow: inset 0 1px 2px #c2ffe2, inset -1px -2px 4px #05544155, 0 3px 8px #429d7d2e;
+}
+.connection-explorer .catalog-tab-group[data-current="true"] > .cm-button:is(:hover, :focus-visible) {
+  background: transparent;
+  color: inherit;
+}
+.connection-explorer .catalog-tab-group > [role="tab"]:focus-visible,
+.connection-explorer .catalog-tab-group > .catalog-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+:root[data-theme="cm-dark"] .connection-explorer .catalog-tabs {
+  background: linear-gradient(100deg, #020b0b, #041414 64%, #081919);
+}
+:root[data-theme="cm-dark"] .connection-explorer .catalog-tab-group {
+  color: #cfdcdd;
+}
+:root[data-theme="cm-dark"] .connection-explorer .catalog-tab-group[data-current="true"] {
+  color: #dbfff7;
+  background: linear-gradient(158deg,#116553,#054239);
+  box-shadow: inset 0 0 0 1px #259a7d, inset 0 1px 7px #20bd9044;
+}
+:root[data-layout="b"] .connection-explorer .catalog-tabs {
+  padding: 0 clamp(12px, 1.16vw, 21px);
+  gap: 12px;
+  border-top: 0;
+  border-bottom: 1px solid var(--explorer-rule);
+}
+:root[data-layout="b"] .connection-explorer .catalog-tab-group > [role="tab"] {
+  min-height: calc(var(--catalog-strip-height) - 1px);
+  padding-inline: 9px;
+}
+:root[data-layout="b"] .catalog-tab-group [role="tab"] > .cm-button__icon { display:none; }
+:root[data-layout="b"] .connection-explorer .catalog-tab-group[data-current="true"] {
+  position: relative;
+  box-shadow: none;
+  border-radius: 0;
+  color: color-mix(in srgb,var(--explorer-ink) 45%,var(--explorer-accent));
+  background: radial-gradient(ellipse 68% 69% at 53% 109%, color-mix(in srgb,var(--explorer-accent) 22%,transparent), transparent 93%);
+}
+:root[data-layout="b"] .connection-explorer .catalog-tab-group[data-current="true"]::after {
+  position: absolute;
+  content: "";
+  height: 4px;
+  bottom: 0;
+  inset-inline: 0;
+  background: var(--explorer-accent);
+  box-shadow: 3px 0 10px color-mix(in srgb,var(--explorer-accent) 40%,transparent);
+  pointer-events: none;
+}
+.connection-explorer .catalog-tab-group[data-tab-kind="object"] > [role="tab"] { padding-inline: 14px 4px; }
+.connection-explorer .catalog-tab-group > .catalog-close.cm-button { width: 30px; min-height: 30px; margin-inline-end: 4px; }
+
+@media (max-width: 760px) {
+  .connection-explorer .catalog-tabs, :root[data-layout="b"] .connection-explorer .catalog-tabs {
+    margin-inline: -10px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .connection-explorer .catalog-tab-group > [role="tab"],
+  :root[data-layout="b"] .connection-explorer .catalog-tab-group > [role="tab"] {
+    min-height: 40px;
+    padding-inline: 9px;
+    gap: 7px;
+  }
+  .connection-explorer .catalog-tab-group > [role="tab"] .cm-button__icon { --cm-icon-size: 17px; }
+}
+
+@media (forced-colors: active) {
+  .connection-explorer .catalog-tab-group[data-current="true"] > [role="tab"] { border-block-end: 3px solid Highlight; }
+}

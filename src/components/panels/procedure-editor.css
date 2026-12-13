@@ -1,0 +1,123 @@
+.fb-procedure .cm-dialog__panel {
+  --proc-code: .85rem/1.5 var(--font-mono);
+  --proc-height: clamp(15rem, 42dvh, 27rem);
+  --proc-surface: color-mix(in srgb, var(--color-card) 70%, var(--fb-soft));
+  max-height: calc(100dvh - 28px);
+}
+.fb-procedure .cm-dialog__description { overflow-wrap: anywhere; }
+.fb-procedure .cm-dialog__body,
+.fb-procedure :is(.proc-dependency-list, .proc-compare pre, .proc-source textarea) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fb-muted) transparent;
+}
+.fb-procedure :is(.proc-content, .proc-source, .proc-dependencies, .proc-review) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+.fb-procedure .proc-content :is(p, h3) { font-size: .875rem; line-height: 1.4; }
+.fb-procedure .proc-content h3 { color: var(--fb-ink); font-weight: 600; }
+.fb-procedure .proc-content .proc-hint { color: var(--fb-muted); font-size: .8125rem; }
+.fb-procedure .proc-actions,
+.fb-procedure :is(.proc-parameter-header, .proc-row-actions, .proc-copy) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.fb-procedure .proc-actions { justify-content: flex-end; }
+.fb-procedure :is(.proc-parameter-header, .proc-row-actions) { justify-content: space-between; }
+
+.fb-procedure .cm-tabs-trigger--folder {
+  font: 500 .85rem/1.25 var(--font-family);
+  min-height: 38px;
+  min-width: max-content;
+  padding: 6px 19px;
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+}
+.fb-procedure .cm-tabs-trigger--folder[aria-selected=true] {
+  color: var(--fb-accent);
+  background: var(--fb-soft);
+  font-weight: 600;
+}
+.fb-procedure .workspace-folder-tabs > .cm-tabs > .cm-tabs-content--folder {
+  overflow: hidden;
+  padding: 14px;
+}
+.fb-procedure .proc-source {
+  height: var(--proc-height);
+  overflow: auto;
+}
+.fb-procedure .proc-source { grid-template-rows: auto minmax(0, 1fr); }
+.fb-procedure .proc-source :is(.cm-textarea, .cm-floating-field__control, .cm-floating-field__input-wrap) {
+  height: 100%;
+  min-width: 0;
+}
+.fb-procedure .proc-source textarea {
+  height: 100%;
+  resize: none;
+  font: var(--proc-code);
+  tab-size: 2;
+}
+.fb-procedure .proc-compare,
+.fb-procedure .proc-confirm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.fb-procedure .proc-compare[data-create=true] { grid-template-columns: minmax(0, 1fr); }
+.fb-procedure .proc-compare pre {
+  padding: 10px;
+  margin: 5px 0 0;
+  height: clamp(8rem, 23dvh, 16rem);
+  overflow: auto;
+  border: 1px solid var(--fb-line);
+  border-radius: var(--radius-sm);
+  background: var(--proc-surface);
+  color: var(--fb-ink);
+  font: var(--proc-code);
+  tab-size: 2;
+}
+.fb-procedure .proc-dependencies .cm-input { max-width: 18rem; }
+.fb-procedure .proc-dependency-list { max-height: 10rem; overflow: auto; }
+.fb-procedure .proc-dependency-list table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .8125rem;
+  text-align: left;
+}
+.fb-procedure .proc-dependency-list :is(th, td) {
+  padding: 5px 7px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--fb-line);
+}
+.fb-procedure .proc-dependency-list :is(th, td):first-child { white-space: nowrap; }
+.fb-procedure .proc-dependency-list th {
+  position: sticky;
+  top: 0;
+  font-weight: 600;
+  background: var(--proc-surface);
+}
+.fb-procedure .proc-confirm {
+  padding-top: 10px;
+  border-top: 1px solid var(--fb-line);
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.fb-procedure .proc-confirm .cm-checkbox__label { white-space: normal; }
+
+@media (max-width: 800px) {
+  .fb-procedure .proc-compare, .fb-procedure .proc-confirm { grid-template-columns: minmax(0, 1fr); }
+  .fb-procedure .proc-compare pre { height: 8rem; }
+}
+@media (max-width: 540px), (max-height: 500px) {
+  .fb-procedure :is(.cm-dialog__header, .cm-dialog__body, .cm-dialog__footer) { padding: 10px 12px; }
+  .fb-procedure .workspace-folder-tabs > .cm-tabs > .cm-tabs-content--folder { padding: 9px; }
+  .fb-procedure .proc-actions { gap: 5px; }
+  .fb-procedure .proc-actions .cm-button { padding-inline: 8px; min-height: 36px; }
+}

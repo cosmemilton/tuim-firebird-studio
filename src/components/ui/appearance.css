@@ -1,0 +1,59 @@
+.appearance-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* CM renders dialogs and select menus in separate portals under body.
+   Palette overrides belong to those surfaces, never to the whole document. */
+@media (forced-colors: none) {
+  :root[data-theme="cm-dark"] :is(.cm-dialog-portal-scope, .cm-select__popover, .cm-tabs-list-shell--folder, .fb-column-pane) {
+    --color-card: #142a2a;
+    --color-card-foreground: var(--fb-ink);
+    --color-background: #081918;
+    --color-foreground: var(--fb-ink);
+    --color-muted: #214741;
+    --color-muted-foreground: #bdd4d1;
+    --color-border: #416660;
+  }
+  :root[data-theme="cm-dark"] .cm-dialog-portal-scope {
+    --color-overlay: rgb(0 12 12 / 70%);
+    --color-danger-foreground: #260b0d;
+    --cm-dialog-header-background: #193935;
+    --cm-dialog-title-color: #ecfffa;
+    --fb-line: var(--color-border);
+    --fb-muted: var(--color-muted-foreground);
+    --shadow-xl: 0 18px 60px #0009;
+  }
+  :root[data-theme="cm-dark"] :is(.cm-dialog-portal-scope, .fb-column-pane) .cm-floating-field__control {
+    --color-border: #5c8580;
+  }
+  :root[data-theme="cm-dark"] .cm-select__popover {
+    --select-popover-background: #132e2c;
+    --select-option-hover-background: var(--color-muted);
+    --select-option-selected-background: #15564b;
+    scrollbar-color: var(--color-muted-foreground) var(--color-card);
+  }
+  :root[data-theme="cm-dark"] .cm-select__option--selected {
+    color: #eafff8;
+  }
+  :root[data-theme="cm-dark"] .cm-select__option--active {
+    box-shadow: inset 3px 0 var(--fb-accent);
+  }
+}
+.appearance-controls-expanded {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.appearance-controls-expanded .cm-button {
+  min-width: max-content;
+  padding-inline: 12px;
+  border: 1px solid var(--fb-line);
+}
+@media (max-width: 420px) {
+  .appearance-controls:not(.appearance-controls-expanded) .icon-button.cm-button {
+    min-width: 34px;
+    width: 34px;
+    padding-inline: 0;
+  }
+}

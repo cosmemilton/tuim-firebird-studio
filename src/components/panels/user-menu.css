@@ -1,0 +1,118 @@
+.user-menu {
+  position: relative;
+  min-width: 0;
+}
+.user-menu-trigger.cm-button {
+  gap: 9px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 3px 9px 3px 4px;
+  border-radius: var(--radius-button);
+  color: #f8ffff;
+}
+.user-menu-trigger.cm-button:is(:hover, [aria-expanded=true]) {
+  color: white;
+  background: #ffffff18;
+  box-shadow: inset 0 0 0 1px #a3ffe840;
+}
+.user-menu-trigger svg { flex: none; }
+.user-menu-trigger[aria-expanded=true] svg { transform: rotate(180deg); }
+.console-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #054a3c;
+  background: #c4f5e1;
+  border: 1px solid transparent;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font: 600 14px/1 "Segoe UI", sans-serif;
+}
+:root[data-theme=cm-dark] .console-avatar {
+  color: #caffec;
+  background: linear-gradient(130deg, #007e64, #062d27);
+  border-color: #39b69d;
+}
+.user-menu-name.cm-text {
+  color: inherit;
+  font: 500 .875rem/1.4 var(--font-family);
+  max-width: 22ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.user-menu-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(50% + var(--workspace-bar-height) / 2 + 6px);
+  width: min(16rem, 100vw - 48px);
+  max-height: calc(100dvh - var(--workspace-bar-height) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 6px;
+  border: 1px solid var(--fb-line);
+  border-radius: var(--radius-lg);
+  background: var(--fb-panel);
+  color: var(--fb-ink);
+  box-shadow: var(--fb-shadow), 0 6px 18px #001e1e21;
+}
+.user-menu-owner.cm-text {
+  display: block;
+  padding: 7px 11px 11px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--fb-line);
+  color: var(--fb-muted);
+  font: 600 .8125rem/1.45 var(--font-family);
+  overflow-wrap: anywhere;
+}
+.user-menu-panel .user-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 11px;
+  border-radius: var(--radius-sm);
+  border: 0;
+  font: 500 .875rem/1.35 var(--font-family);
+  text-decoration: none;
+  color: var(--fb-ink);
+}
+.user-menu-item .cm-text { color: inherit; font: inherit; }
+.user-menu-item svg { flex: none; color: var(--fb-accent); }
+.user-menu-item .user-menu-mfa {
+  margin-inline-start: auto;
+  color: var(--fb-success);
+  font-size: .75rem;
+}
+.user-menu-panel .user-menu-item:is([aria-current=page], :hover:not(:disabled), :focus-visible) {
+  color: var(--fb-accent);
+  background: var(--fb-soft);
+}
+.user-menu-panel .user-menu-item[aria-current=page] {
+  font-weight: 650;
+  box-shadow: inset 3px 0 var(--fb-accent);
+}
+.user-menu-panel .user-menu-item:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -2px;
+}
+.user-menu-item + .user-menu-exit {
+  border-top: 1px solid var(--fb-line);
+  margin-top: 5px;
+  padding-top: 5px;
+}
+@media (max-width: 800px) {
+  .user-menu-trigger.cm-button { gap: 6px; padding-inline: 4px 6px; }
+  .console-avatar { width: 32px; height: 32px; }
+  .user-menu-panel .user-menu-item { min-height: 44px; }
+}
+@media (max-width: 540px) {
+  .workspace-link + .user-menu .user-menu-name { display: none; }
+}
+@media (max-width: 319px) {
+  .user-menu-name, .user-menu-trigger svg { display: none; }
+}

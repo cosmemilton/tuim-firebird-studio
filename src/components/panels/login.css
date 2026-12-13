@@ -1,0 +1,325 @@
+/* Only the sign-in page uses the full-size frame. Other public flows keep their own shell. */
+.login-frame {
+  --login-canvas: #def4f7;
+  --login-aura: #69dbca80;
+  --login-mist: #fff9;
+  --login-glass: #f9ffff99;
+  --login-form: #fcfeffbd;
+  --login-paper: #fcfefe;
+  --login-rim: #ffffffeb;
+  --login-edge: #93bdc592;
+  --login-line: #9dbfc5;
+  --login-shadow: #008c8430;
+  --login-icon: #007765;
+  --login-chip: #f2fffc99;
+  --login-flare: #00dbac;
+  --login-tile: linear-gradient(145deg, #15cda3, #007f6c 62%, #00a58c);
+  --login-submit: linear-gradient(163deg, #00a888, #007769 53%, #00544c);
+  --login-white: #f5fffd;
+  --login-art: url("/login-database.svg");
+  --fb-ink: #082d33;
+  --fb-muted: #3c5a66;
+  --fb-line: var(--login-line);
+  --color-ring: #008c78;
+  --login-column: max(25%, 20rem);
+  --login-gutter: clamp(1rem, 1.3vw, 2rem);
+  --login-inset: clamp(1.1rem, 1.55vw, 2.25rem);
+  --login-top: clamp(1.35rem, 4.4vh, 4rem);
+  --login-side: clamp(1.75rem, 3.8vw, 6rem);
+  padding: 0;
+  background: var(--login-canvas);
+}
+:root[data-theme="cm-dark"] .login-frame {
+  --login-canvas: #001416;
+  --login-aura: #006c604e;
+  --login-mist: #00232966;
+  --login-glass: #052224bf;
+  --login-form: #02181bd9;
+  --login-paper: #031214;
+  --login-rim: #56cbbba3;
+  --login-edge: #62bbae88;
+  --login-line: #517b7d;
+  --login-shadow: #0007;
+  --login-icon: #6affdf;
+  --login-chip: #02302cc2;
+  --login-flare: #00f2c8;
+  --login-tile: linear-gradient(145deg, #006858, #00312e 62%, #005245);
+  --login-submit: linear-gradient(163deg, #008979, #00695e 53%, #004339);
+  --login-white: #f2fffd;
+  --login-art: url("/login-database.svg#dark");
+  --fb-ink: #f5fbfb;
+  --fb-muted: #c3dadd;
+  --color-ring: #40efce;
+}
+:root[data-layout] .login-frame .access-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  grid-template-columns: minmax(0, 1fr) var(--login-column);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background:
+    radial-gradient(ellipse at 36% 56%, var(--login-aura), transparent 52%),
+    radial-gradient(ellipse at 12% 5%, var(--login-mist), transparent 64%),
+    var(--login-canvas);
+}
+.login-frame .access-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/login-waves.svg") center/100% 100% no-repeat;
+}
+.login-frame .identity-panel {
+  padding: var(--login-top) var(--login-side);
+  color: var(--fb-ink);
+  background: transparent;
+  min-width: 0;
+}
+.login-frame .brand { align-self: flex-start; gap: clamp(.7rem, 1.1vw, 1.4rem); z-index: 1; }
+.login-frame .brand-name.cm-text {
+  color: var(--fb-ink);
+  font-size: clamp(1.5rem, 2.15vw, 2.75rem);
+  font-weight: 700;
+}
+.login-frame .brand-subname.cm-text { color: var(--fb-muted); font-size: clamp(.85rem, 1.15vw, 1.3rem); }
+.login-frame .brand-symbol {
+  width: clamp(2.75rem, 3.8vw, 4.6rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  box-shadow: 0 10px 25px var(--login-shadow);
+}
+:root[data-layout="a"] .login-frame :is(.diagram,.identity-caption) { display: none; }
+:root[data-layout="a"] .login-frame .identity-panel::after {
+  content: "";
+  position: absolute;
+  inset: 12% 4% 7%;
+  background: var(--login-art) center/contain no-repeat;
+  pointer-events: none;
+}
+.login-frame .access-form-panel {
+  min-width: 0;
+  padding: max(5.25rem, calc(var(--login-top) + 3rem)) var(--login-gutter);
+  align-items: center;
+}
+.login-frame .access-theme {
+  top: var(--login-top);
+  right: clamp(1.25rem, 2.55vw, 4rem);
+  z-index: 2;
+}
+.login-frame .appearance-controls { gap: .4rem; }
+.login-frame .appearance-controls .icon-button.cm-button { color: var(--fb-muted); min-height: 2.5rem; }
+.login-frame .appearance-controls .cm-button__icon { width: 1.35rem; height: 1.35rem; }
+.login-frame .access-form-body {
+  max-width: 30rem;
+  min-width: 0;
+  padding: clamp(1.65rem, 2vw, 2.75rem) var(--login-inset);
+  color: var(--fb-ink);
+  background: linear-gradient(152deg, var(--login-glass), var(--login-mist)), var(--login-glass);
+  border: 1px solid var(--login-rim);
+  border-radius: clamp(1.3rem, 1.6vw, 2.25rem);
+  box-shadow: inset 0 1px 2px var(--login-rim), inset 0 0 25px var(--login-aura),
+    0 25px 68px -15px var(--login-shadow), 0 8px 18px -12px var(--login-shadow);
+}
+.login-frame .access-form-panel .page-title.cm-text {
+  font-size: clamp(1.58rem, 1.86vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -.042em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.login-frame .page-description.cm-text {
+  font-size: clamp(.92rem, .92vw, 1.075rem);
+  line-height: 1.48;
+  margin-block-start: .75rem;
+  text-wrap: balance;
+}
+.login-frame .access-form {
+  min-width: 0;
+  margin-top: clamp(1.25rem, 2.8vh, 2rem);
+  padding: 1.45rem clamp(.85rem, 1.03vw, 1.5rem) 1.22rem;
+  background: var(--login-form);
+  border: 1px solid var(--login-edge);
+  box-shadow: 0 10px 30px -18px var(--login-shadow);
+  border-radius: .9rem;
+}
+.login-frame .access-form .cm-form__body { gap: 1.3rem; }
+.login-frame .access-form .cm-floating-field { padding-top: 1.14rem; }
+.login-frame .access-form .cm-floating-field__label {
+  top: -1.14rem;
+  line-height: 1.14rem;
+  font-size: .9rem;
+  font-weight: 550;
+  transform: none;
+}
+.login-frame .cm-floating-field__label:not(.cm-floating-field__label--focused,.cm-floating-field__label--error) { color: var(--fb-muted); }
+.login-frame .access-form .cm-floating-field__control {
+  min-height: 2.85rem;
+  padding-block: .125rem;
+  background: transparent;
+}
+.login-frame .cm-input__control { height: 2.45rem; font-size: 1rem; min-width: 0; }
+.login-frame .cm-floating-field__control .cm-button { color: var(--fb-ink); }
+.login-frame .access-form .cm-button__icon { width: 1.15rem; height: 1.15rem; }
+.login-frame .access-form .cm-button[type="submit"] {
+  font-size: 1rem;
+  min-height: 2.95rem;
+  margin-block-start: .25rem;
+  border: 1px solid var(--login-flare);
+  border-radius: .7rem;
+  color: var(--login-white);
+  background: var(--login-submit);
+  box-shadow: inset 0 2px 6px #76ffdd2b, 0 6px 18px -7px var(--login-shadow);
+}
+.login-frame .mail-access-link { margin-inline: auto; color: var(--fb-muted); }
+.login-frame .google-login { background: var(--login-form); border-radius: .7rem; }
+.login-frame :is(.google-login,.mail-access-link):hover { color: var(--fb-ink); }
+
+/* Linha has a continuous right panel and an orthogonal network diagram. */
+:root[data-layout="b"] .login-frame {
+  --login-gutter: clamp(1.6rem, 2.25vw, 3.5rem);
+  --login-top: clamp(1.75rem, 6.4vh, 5rem);
+}
+:root[data-layout="b"] .login-frame .access-form-panel {
+  background: var(--login-paper);
+  box-shadow: 0 0 0 1px var(--login-edge);
+}
+:root[data-layout="b"] .login-frame .access-form-body {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+:root[data-layout="b"] .login-frame .identity-panel {
+  padding-inline: clamp(2rem, 5vw, 7rem);
+  padding-bottom: clamp(2rem, 10vh, 7.5rem);
+}
+:root[data-layout="b"] .login-frame .access-card::before {
+  right: var(--login-column);
+  background-image: url("/login-waves.svg#line");
+}
+:root[data-layout="b"] .login-frame .brand-symbol { box-shadow: none; width: clamp(2rem, 2.7vw, 3.4rem); }
+.login-frame .identity-title.cm-text {
+  color: var(--fb-ink);
+  font-size: clamp(1.75rem, 2.5vw, 3.25rem);
+  font-weight: 680;
+}
+.login-frame .identity-copy.cm-text { color: var(--fb-muted); font-size: clamp(1rem, 1.28vw, 1.5rem); }
+.login-frame .identity-rule { background: var(--login-flare); width: 3rem; height: .23rem; border-radius: 2rem; margin-bottom: 1rem; }
+.login-frame .diagram {
+  width: min(100%, 82vh, 49rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1.7;
+  margin: 1.5rem 0;
+  color: var(--login-icon);
+  background-image: radial-gradient(circle, color-mix(in srgb, currentColor 35%, transparent) .9px, transparent 1.2px);
+  background-size: 4% 6%;
+}
+.login-frame .diagram :is(.diagram-track, .diagram-line) {
+  color: var(--login-icon);
+  border-color: currentColor;
+  border-width: 0;
+  opacity: .85;
+}
+.login-frame .diagram .diagram-track {
+  left: 25%;
+  width: 20%;
+  border-right-width: 2px;
+}
+.login-frame .diagram .track-top { top: 25%; border-top-width: 2px; border-top-right-radius: 1.6rem; }
+.login-frame .diagram .track-bottom { bottom: 25%; border-bottom-width: 2px; border-bottom-right-radius: 1.6rem; }
+.login-frame .diagram .diagram-line {
+  left: calc(45% - 2px);
+  border-top-width: 2px;
+}
+.login-frame .diagram-line::after {
+  content: "";
+  position: absolute;
+  right: 34%;
+  top: -2px;
+  width: 28%;
+  height: 2px;
+  box-shadow: 0 0 10px 2px var(--login-flare);
+  background: var(--login-rim);
+}
+.login-frame .diagram-node {
+  height: 26%;
+  width: 17%;
+  border-radius: 20%;
+  color: var(--login-icon);
+  background: var(--login-chip);
+  border-color: currentColor;
+  box-shadow: inset 0 0 1rem var(--login-aura), 0 .7rem 2rem var(--login-shadow);
+}
+.login-frame .diagram-node svg { width: 53%; height: 53%; }
+.login-frame .diagram-database {
+  height: 50%;
+  aspect-ratio: 1;
+  width: auto;
+  border-radius: 24%;
+  right: 10%;
+  background: var(--login-tile);
+  border: 2px solid var(--login-rim);
+  color: var(--login-white);
+  box-shadow: 0 0 0 .85rem var(--login-aura), 0 0 0 calc(.85rem + 1px) var(--login-rim),
+    inset 0 .5rem 1.5rem #9effed5e, inset 0 -.7rem 1.5rem #00d9987a, 0 1rem 3rem var(--login-shadow);
+}
+.login-frame .diagram-database svg { width: 62%; height: 62%; }
+@media (max-width: 49rem) {
+  :root[data-layout] .login-frame {
+    --login-top: 1.25rem;
+    --login-side: clamp(1.1rem, 5vw, 2.4rem);
+    --login-gutter: var(--login-side);
+  }
+  :root[data-layout] .login-frame .access-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  :root[data-layout] .login-frame .access-card::before { right: 0; }
+  :root[data-layout] .login-frame .identity-panel {
+    padding: var(--login-top) var(--login-side);
+    min-height: 5rem;
+    justify-content: center;
+  }
+  .login-frame .brand { gap: .55rem; }
+  .login-frame .brand-name.cm-text { font-size: clamp(1.05rem, 4.7vw, 1.5rem); }
+  :root[data-layout] .login-frame .brand-symbol { width: 2.3rem; }
+  .login-frame .brand-subname.cm-text { font-size: .75rem; }
+  :root[data-layout] .login-frame .identity-panel::after,
+  .login-frame :is(.diagram, .identity-caption) { display: none; }
+  .login-frame .access-theme { top: var(--login-top); right: var(--login-side); }
+  .login-frame .access-form-panel {
+    position: static;
+    padding-block: 1.5rem clamp(1.5rem, 10vh, 5rem);
+  }
+  .login-frame .access-form-body { max-width: 25rem; }
+  .login-frame .page-description.cm-text { font-size: .96rem; }
+}
+@media (max-width: 22rem) {
+  :root[data-layout] .login-frame { --login-gutter: .85rem; --login-inset: .85rem; }
+  .login-frame .access-form-panel .page-title.cm-text { font-size: 1.38rem; }
+}
+@media (max-height: 42rem) {
+  :root[data-layout] .login-frame { --login-top: .75rem; }
+  .login-frame .access-form-panel { padding-block: 4rem; }
+  .login-frame .access-form-body { padding-block: 1.25rem; }
+  .login-frame .access-form { margin-top: 1rem; padding-block: 1.25rem 1rem; }
+  .login-frame .access-form .cm-form__body { gap: 1rem; }
+  .login-frame .access-form .cm-button[type=submit] { margin-top: 0; }
+  .login-frame .diagram { width: min(100%, 66vh); }
+}
+@media (max-height: 42rem) and (max-width: 49rem) {
+  .login-frame .access-form-panel { padding-block: .75rem 1.5rem; }
+}
+@media (forced-colors: active) {
+  .login-frame .access-card::before, .login-frame .identity-panel::after { display: none; }
+  .login-frame .access-form, .login-frame .access-form .cm-button[type="submit"] { border-color: ButtonText; }
+}

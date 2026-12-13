@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { resolve,dirname,basename } from 'node:path';
+import { require as tsRequire } from 'tsx/cjs/api';
+const {runFirebirdWorker}=tsRequire('../../src/server/firebird-probe.ts',import.meta.url);
+export async function checkNativeView(options, reader) {
+  const runtime=dirname(options.libraryPath);
+  assert.ok(options.host==='127.0.0.1' && options.database==='console_lab' && options.username==='PROBE_USER');
+  assert.ok(dirname(runtime)===resolve('.test-data') && /^fb3-fixture-/.test(basename(runtime)));
+  const call=(task,table,args={})=>runFirebirdWorker(options,{mode:'schema',task,table,...args});
+  async function checked(task,table,args) { const r=await call(task,table,args);assert.ok(!r.issue,r.issue);return r;}
+  const table='V_EDITAR';
+  const snapshot=()=>checked('view-snapshot',table);
+  const base=await snapshot();
+  assert.deepEqual(base.columns.map(c=>c.name),['CODIGO','ROTULO']);
+  assert.ok(base.dependencies.some(c=>c.object==='V_DEPENDENTE'),JSON.stringify(base.dependencies));
+  const proposed="WITH P AS (SELECT ID,NOME FROM TESTE_EDICAO WHERE ID = 2) SELECT e.ID, e.NOME FROM TESTE_EDICAO e JOIN P ON e.ID=P.ID";
+  const request={table,base:base.base,select:proposed};
+  const review=await checked('view-review',table,request);
+  assert.match(review.ddl,/^ALTER VIEW "V_EDITAR" \("CODIGO", "ROTULO"\)/);
+  assert.deepEqual(review.columns.map(c=>[c.name,c.expression]),[['CODIGO','ID'],['ROTULO','NOME']]);
+  const rejected=await call('view-review',table,{...request,select:'SELECT CAST(ID AS BIGINT),NOME FROM TESTE_EDICAO'});
+  assert.match(rejected.issue,/tipo ou a nulabilidade/i);
+  assert.match((await call('view-review',table,{...request,select:'SELECT ID FROM TESTE_EDICAO'})).issue,/quantidade/i);
+  assert.equal((await snapshot()).base,base.base);
+  const payload={mode:'mutation',viewDefinition:true,...request,reviewHash:review.hash};
+  await assert.rejects(runFirebirdWorker(options,payload,()=>{throw new Error('Negada em teste');}),{code:'FORBIDDEN'});
+  assert.equal((await snapshot()).base,base.base);
+  assert.equal((await runFirebirdWorker(options,payload,()=>{})).affected,1);
+  assert.equal((await snapshot()).select,proposed);
+  await assert.rejects(runFirebirdWorker(options,payload,()=>assert.fail('revisão vencida')),{code:'VALIDATION'});
+  const rows=async (name,actor=options)=>(await runFirebirdWorker(actor,{mode:'rows',object:{kind:'view',name}})).rows;
+  assert.deepEqual(await rows('V_DEPENDENTE'),[['2','Segundo']]);
+  assert.deepEqual(await rows('V_EDITAR',reader),[['2','Segundo']]);
+  const gate=await checked('view-snapshot','V_EDITAR_VALIDADA');
+  assert.equal(gate.check,true);
+  const next={table:'V_EDITAR_VALIDADA',base:gate.base,select:'SELECT ID, NOME FROM TESTE_EDICAO WHERE ID > 1'};
+  const gated=await checked('view-review',next.table,next);
+  assert.match(gated.ddl,/WITH CHECK OPTION/);
+  await runFirebirdWorker(options,{mode:'mutation',viewDefinition:true,...next,reviewHash:gated.hash},()=>{});
+  assert.equal((await checked('view-snapshot',next.table)).check,true);
+  console.log('View: lista explícita, CTE/JOIN, dependente e GRANT preservados; revisão vencida e rollback; CHECK OPTION conservado.');
+}

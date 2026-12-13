@@ -1,0 +1,28 @@
+.schema-workspace { min-width:0; container: schema-area / inline-size; color:var(--obj-ink); font-size:var(--explorer-label); }
+.schema-workspace:focus-visible { outline:2px solid var(--obj-accent); outline-offset:2px; }
+.schema-domain,.schema-review,.schema-card,.schema-split,.schema-steps {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; align-content:start;
+}
+.schema-split { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.schema-domain .schema-split { grid-template-columns:minmax(258px,.8fr) minmax(0,1.2fr); }
+.schema-card {
+  padding:14px; border-radius:var(--radius-md); border:1px solid var(--obj-rule);
+  background:color-mix(in srgb,var(--fb-panel) 54%,transparent); overflow-wrap:anywhere;
+}
+.schema-name { font:600 var(--explorer-text)/1.4 var(--font-mono); }
+.schema-workspace :is(.schema-card,.schema-review,.schema-domain) h3.cm-text {font-size:var(--explorer-text);color:var(--obj-ink);font-weight:600;}
+.schema-workspace :is(.schema-card,.schema-review) p.cm-text {font-size:var(--explorer-label);line-height:1.4;color:var(--obj-muted);}
+.schema-buttons,.schema-head {display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;overflow-wrap:anywhere;}
+.schema-buttons {justify-content:flex-end;border-top:1px solid var(--obj-rule);padding-top:10px;}
+.schema-buttons > :first-child:not(button) {margin-inline-end:auto;flex:1 1 240px;max-width:460px;min-width:0;}
+.schema-steps,.schema-sql {max-height:clamp(136px,28vh,304px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;}
+.schema-steps {gap:7px;}
+.schema-steps > * {border-bottom:1px solid var(--obj-rule);padding-block-end:7px;}
+.schema-steps strong {font-weight:600;display:block;margin-bottom:3px;}
+.schema-steps p.cm-text,.schema-sql {white-space:pre-wrap;overflow-wrap:anywhere;}
+.schema-sql {padding:12px;margin:0;border-radius:var(--radius-sm);background:var(--obj-fill);border:1px solid var(--obj-rule);font:var(--explorer-label)/1.55 var(--font-mono);}
+@container schema-area (max-width: 690px) {
+  .schema-workspace .schema-split {grid-template-columns:minmax(0,1fr);}
+  .schema-buttons > :first-child:not(button) {flex-basis:100%;max-width:none;}
+  .schema-card {padding:10px;}
+}

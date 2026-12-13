@@ -1,0 +1,53 @@
+/* The administrator forms use the same surfaces as the body's cards. */
+.workspace[data-management] :is(.smtp-form, .explorer-settings-form) {
+  --field-label-size: .8125rem;
+  --field-height: 40px;
+}
+.workspace[data-management] :is(.smtp-form, .explorer-settings-form) .cm-floating-field {
+  padding-top: calc(var(--field-label-size) * 1.45 + 5px);
+}
+.workspace[data-management] :is(.smtp-form, .explorer-settings-form) .cm-floating-field__control {
+  min-height: var(--field-height);
+  padding: 0 10px;
+  border: 1px solid var(--management-field-edge);
+  border-bottom-width: 2px;
+  border-radius: 10px;
+  background: var(--management-field);
+  box-shadow: inset 0 1px 3px #ffffff66, 0 4px 15px -8px #256f7b44;
+}
+:root[data-theme="cm-dark"] .workspace[data-management] :is(.smtp-form, .explorer-settings-form) .cm-floating-field__control {
+  box-shadow: inset 0 1px 7px #1f79562b;
+}
+.workspace[data-management] :is(.smtp-form, .explorer-settings-form) .cm-floating-field__control .cm-floating-field__label {
+  inset: auto auto calc(100% + 5px) 0; transform: none; transition: none;
+  color: var(--management-ink); font: 400 var(--field-label-size)/1.32 "Segoe UI", system-ui, sans-serif;
+}
+.workspace[data-management] :is(.smtp-form, .explorer-settings-form) :is(.cm-input__control, .cm-select__trigger) {
+  font: 400 .875rem/1.3 "Segoe UI", system-ui, sans-serif;
+  color: var(--management-ink);
+}
+.workspace[data-management] :is(.smtp-form,.explorer-settings-form) .settings-switch-row .cm-text { font-size: .875rem; }
+.workspace[data-management] :is(.smtp-form,.explorer-settings-form) .field-help { font-size: .8125rem; color: var(--management-muted); }
+.smtp-columns {
+  --column-inset: 24px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(2 * var(--column-inset));
+}
+.smtp-columns .smtp-fields { position: relative; align-content: start; gap: 12px; min-width: 0; }
+.smtp-columns .smtp-fields + .smtp-fields::before {
+  content: ""; position: absolute; inset: 0 auto 0 calc(-1 * var(--column-inset)); border-inline-start: 1px solid var(--management-rule);
+}
+.smtp-columns .smtp-connection { grid-template-columns: minmax(0, 2.65fr) minmax(85px, 1fr); gap: 12px; }
+.workspace[data-management] .workspace-main :is(.smtp-form, .explorer-settings-form) .settings-save-row .cm-button[type="submit"]:not(.cm-button--ghost) {
+  min-height: var(--field-height);
+}
+.workspace[data-management] .smtp-form .cm-form__body { gap: 18px; }
+@media (max-width: 760px) {
+  .smtp-columns { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .smtp-columns .smtp-fields + .smtp-fields { border-top: 1px solid var(--management-rule); padding-top: 18px; }
+  .smtp-columns .smtp-fields + .smtp-fields::before { display: none; }
+  /* Abaixo de 16px o Safari do iPhone amplia a tela ao focar o campo. */
+  .workspace[data-management] :is(.smtp-form, .explorer-settings-form) :is(.cm-input__control, .cm-select__trigger) { font-size: 1rem; }
+}
+@media (forced-colors: active) {
+  .workspace[data-management] :is(.smtp-form, .explorer-settings-form) .cm-floating-field__control { border-color: FieldText; }
+}

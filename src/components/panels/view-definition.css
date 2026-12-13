@@ -1,0 +1,12 @@
+.fb-view-definition .fb-view-codefield textarea,.fb-view-definition .fb-view-sources pre{font:0.875rem/1.5 ui-monospace,Consolas,monospace}
+.fb-view-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem}
+.fb-view-sources pre{border:1px solid var(--cm-border,#72777d);padding:.6rem;max-height:11rem;overflow:auto;margin:.4rem 0 0;border-radius:.4rem}
+.fb-view-warning{padding:.5rem .7rem;border-inline-start:3px solid currentColor}
+.fb-view-dependencies{display:grid;gap:.4rem;min-width:0}
+.fb-view-dependency-scroll{max-height:9rem;overflow:auto;min-width:0}
+.fb-view-contract{border-collapse:collapse;width:100%;font-size:.82rem;table-layout:fixed}
+.fb-view-contract th,.fb-view-contract td{text-align:left;padding:.25rem .5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-block-end:1px solid var(--cm-border,#72777d)}
+.fb-view-contract th{font-weight:600;color:inherit}
+.fb-view-pagination{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+@media(max-width:650px){.fb-view-sources{grid-template-columns:minmax(0,1fr)}.fb-view-sources pre{max-height:6rem}}
+
