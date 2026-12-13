@@ -6,7 +6,7 @@ Consulte dados, edite tabelas e procedures e analise planos de execução do Fir
 
 ## Do catálogo ao plano de consulta
 
-Neste exemplo, a conexão *Laboratório* reúne 35 objetos de um banco de estoque fictício em Firebird 3.0.14. Expanda **Tabelas** para abrir `PRODUTOS` ou use **Buscar em metadados** para localizar um campo pelo nome.
+Neste exemplo, a conexão *Laboratório* reúne 30 objetos de um banco de estoque fictício em Firebird 3.0.14. Expanda **Tabelas** para abrir `PRODUTOS` ou use **Buscar em metadados** para localizar um campo pelo nome.
 
 ![Explorador do Tuim em tema claro com as sete tabelas de Laboratório, ações do banco e resumo do catálogo](docs/imagens/tuim-explorador.webp)
 
@@ -34,11 +34,11 @@ FROM V_ESTOQUE
 ORDER BY DESCRICAO;
 ```
 
-![Plano da consulta com junção por laços aninhados entre PRODUTOS e CATEGORIAS e varredura do índice IX_PRODUTOS_DESCRICAO](docs/imagens/tuim-plano.webp)
+![Plano com ordenação, junção por laços aninhados, varredura de CATEGORIAS e busca em PRODUTOS pelo índice FK_PRODUTOS_CATEGORIA](docs/imagens/tuim-plano.webp)
 
-Volte a **Consulta** e pressione **Ctrl+Enter**. Nesta execução, **Resultado** trouxe 18 produtos. Em **Desempenho**, o Firebird registrou 18 leituras indexadas em `PRODUTOS` e outras 18 em `CATEGORIAS`.
+Volte a **Consulta** e pressione **Ctrl+Enter**. Nesta execução, **Resultado** trouxe 18 produtos. Em **Desempenho**, o Firebird registrou 18 leituras indexadas em `PRODUTOS` e três leituras sequenciais em `CATEGORIAS`.
 
-![Desempenho da execução com 18 linhas retornadas e 18 leituras indexadas em cada uma das tabelas CATEGORIAS e PRODUTOS](docs/imagens/tuim-desempenho.webp)
+![Desempenho da execução com 18 linhas retornadas, 18 leituras indexadas em PRODUTOS e três leituras sequenciais em CATEGORIAS](docs/imagens/tuim-desempenho.webp)
 
 ### Extrair metadados
 
