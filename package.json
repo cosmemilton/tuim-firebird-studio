@@ -25,7 +25,7 @@
     "cosmemilton-ui": "3.22.7",
     "jose": "6.3.1",
     "lucide-react": "0.553.0",
-    "next": "^16.2.9",
+    "next": "16.5.3",
     "node-firebird-driver-native": "3.7.1",
     "nodemailer": "10.6.6",
     "qrcode.react": "4.2.0",
